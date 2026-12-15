@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/tafi.png">
   <link rel="stylesheet" href="style.css?v=contact2">
   <link rel="stylesheet" href="screens.css">
-  <script defer src="app.js?v=contact2"></script>
+  <script defer src="app.js?v=adb3"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -255,11 +255,8 @@
               <div class="choices"><button data-os="win" aria-pressed="true">Windows CMD</button><button data-os="mac" aria-pressed="false">macOS</button></div>
               <p id="cmd-help">Mở thư mục <strong>platform-tools</strong> trong File Explorer. Gõ <strong>cmd</strong> vào thanh địa chỉ rồi nhấn Enter.</p>
               <p id="terminal-help" hidden>Mở Terminal tại thư mục <strong>platform-tools</strong>.</p>
-              <p>Nhập IP để hiện từng lệnh. Sau lệnh đầu tiên, chỉ xác nhận quyền trên xe nếu đúng máy tính của bạn.</p>
-<label for="ip">Địa chỉ IP của màn hình xe</label>
-<input id="ip" autocomplete="off" inputmode="decimal" placeholder="Ví dụ 192.168.1.25" aria-describedby="ip-hint">
-<small id="ip-hint" role="status">Nhập IP để tạo lệnh trên trình duyệt. Trang không kết nối với xe.</small>
-<div id="commands" hidden></div>
+              <p>Thay <strong>IP_XE</strong> trong từng lệnh bằng địa chỉ IP ở <a href="#xem-ip">bước 4</a>. Giữ nguyên cổng <strong>5555</strong>. Sau lệnh đầu tiên, chỉ xác nhận trên xe nếu đúng máy tính của bạn.</p>
+              <div id="commands"></div>
 <p>Sau khi hoàn tất, hãy ngắt kết nối và tắt ADB theo hướng dẫn của người cung cấp gói.</p>
               <a class="continue" href="#cai-app">Cài thêm ứng dụng <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a>
             </div>

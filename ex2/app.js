@@ -265,22 +265,11 @@ for (const button of methods) {
 }
 
 let os = 'win';
-const ip = $('#ip');
 const commands = $('#commands');
 function updateCommands() {
-  const address = ip.value.trim();
-  const parts = address.split('.');
-  const valid = parts.length === 4 && parts.every(x => /^(0|[1-9]\d{0,2})$/.test(x) && +x < 256)
-    && (parts[0]==='10' || (parts[0]==='192' && parts[1]==='168') || (parts[0]==='172' && +parts[1]>=16 && +parts[1]<=31));
-  ip.setAttribute('aria-invalid', String(!!address && !valid));
-  $('#ip-hint').textContent = !address ? 'Nhập IP để tạo lệnh trên trình duyệt. Trang không kết nối với xe.' :
-    valid ? 'Chạy lần lượt từng lệnh trên máy tính của bạn.' :
-    'Hãy nhập IPv4 mạng riêng của xe, ví dụ 192.168.1.25, không kèm cổng.';
-  commands.hidden = !valid;
   commands.replaceChildren();
-  if (!valid) return;
   const adb = os==='win' ? '.\\adb.exe ' : './adb ';
-  const target = address+':5555';
+  const target = 'IP_XE:5555';
   const lines = [
     ['Kết nối với màn hình xe',adb+'connect '+target],
     ['Kiểm tra dòng '+target+'. Chỉ tiếp tục khi trạng thái là device.',adb+'devices'],
@@ -313,7 +302,7 @@ function updateCommands() {
     commands.append(block);
   });
 }
-ip.oninput = updateCommands;
+
 all('[data-os]').forEach(b => b.onclick = () => {
   os = b.dataset.os;
   all('[data-os]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.os === os)));

@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Khám phá Tafi Auto trên màn hình Geely EX2. Xem giao diện tiếng Việt, chuẩn bị USB, mở ADB và cài ứng dụng từ gói ZIP cài đặt.">
+  <title>Tafi Auto cho Geely EX2 – Giao diện và hướng dẫn cài đặt</title>
+  <link rel="icon" href="assets/tafi.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="screens.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="usb" viewBox="0 0 24 24"><path d="m12 2-3 4h6l-3-4Zm0 4v13M5 9v4l7 4m0-3 6-4V7"/><circle cx="5" cy="8" r="1.5"/><circle cx="12" cy="20" r="2"/><path d="M17 5h3v3h-3z"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 13A9 9 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="hamburger" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path fill="currentColor" stroke="none" d="M10 7.7 16.5 12 10 16.3z"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M15 4h5v5M4 15v5h5M4 9V4h5m6 16h5v-5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M2 7v12h20V6H11L9 4H2v3Z"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="headset" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v5a5 5 0 0 1-5 5h-3"/><rect x="3" y="11" width="4.5" height="7" rx="2"/><rect x="16.5" y="11" width="4.5" height="7" rx="2"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  </svg>
+  <a class="skip" href="#gioi-thieu">Đến nội dung chính</a>
+  <header>
+    <div class="wrap bar">
+      <a href="#gioi-thieu" class="brand"><img src="assets/tafi.png" width="42" height="42" alt="">Tafi Auto</a>
+      <nav id="nav" aria-label="Điều hướng chính">
+        <a href="#gioi-thieu" aria-current="location">Giới thiệu</a>
+        <a href="#giao-dien">Giao diện</a>
+        <a href="#cai-dat">Hướng dẫn</a>
+        <a class="mobile-adb" href="#mo-adb">Mở ADB qua USB</a>
+        <a href="#hoi-dap">Hỏi đáp</a>
+      </nav>
+      <div class="tools">
+        <button class="round" id="theme" aria-label="Bật giao diện tối"><svg class="icon" aria-hidden="true"><use href="#moon"/></svg></button>
+        <a href="#mo-adb" class="btn accent"><svg class="icon" aria-hidden="true"><use href="#usb"/></svg>Mở ADB qua USB</a>
+        <button class="round" aria-controls="nav" aria-expanded="false" id="menu" aria-label="Mở menu"><svg class="icon" aria-hidden="true"><use href="#hamburger"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="gioi-thieu" class="hero" aria-label="Giới thiệu">
+      <img src="assets/hero_apps.webp" class="landscape" alt="Hình nền xe và mèo trong mục Ứng dụng của Tafi Auto" fetchpriority="high">
+      <div class="wrap">
+        <div class="intro">
+          <span class="version">Giao diện 1.0.64</span>
+          <h1>Tafi Auto<br>cho <span>Geely EX2</span></h1>
+          <p>Theo dõi thông số xe, tùy chỉnh phím vô lăng và quản lý ứng dụng ngay trên màn hình trung tâm với giao diện tiếng Việt.</p>
+          <div class="actions">
+            <a class="btn accent usb-download" href="https://github.com/tafiapp/tafiapp.github.io/releases/download/v1.0.67/3C6025_SW0E22H_TafiAuto.zip" download><svg class="icon" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Tải ZIP 1.0.67</a>
+            <a class="btn secondary" href="#cai-dat"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Hướng dẫn cài đặt</a>
+            <button class="btn secondary" id="watch"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Xem giao diện</button>
+            <button class="btn secondary" id="open-contact" aria-haspopup="dialog" aria-controls="contact"><svg class="icon" aria-hidden="true"><use href="#headset"/></svg>Hỗ trợ cài đặt</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="giao-dien" class="wrap section" aria-labelledby="gallery-title">
+      <div class="heading">
+        <h2 id="gallery-title">Giao diện ứng dụng</h2>
+        <div class="controls"><button class="round prev" aria-label="Giao diện trước"><svg class="icon" aria-hidden="true"><use href="#left"/></svg></button><button class="round next" aria-label="Giao diện tiếp theo"><svg class="icon" aria-hidden="true"><use href="#right"/></svg></button></div>
+      </div>
+      <div id="gallery" aria-label="Các màn hình Tafi Auto"></div>
+      <div class="gallery-actions">
+        <button id="view-all" aria-expanded="false" aria-controls="gallery">Xem tất cả 12 màn hình</button>
+      </div>
+      <span class="sr" id="progress" role="status"></span>
+      <p class="caption">Ảnh chụp trực tiếp từ bản kiểm thử Tafi Auto trên máy ảo Android. Thông số xe là dữ liệu mẫu của ứng dụng.</p>
+    </section>
+    <dialog id="contact" aria-labelledby="contact-title">
+      <div class="contact-body">
+        <div class="heading">
+          <h2 id="contact-title">Hỗ trợ cài đặt</h2>
+          <button class="round" id="close-contact" aria-label="Đóng hỗ trợ" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+        </div>
+        <p>Liên hệ THT để nhận gói cài đặt hoặc được hướng dẫn cài Tafi Auto trên Geely EX2.</p>
+        <a href="http://zaloapp.com/qr/p/13g3knzeevl7l" target="_blank" rel="noopener noreferrer" class="network">
+          <span class="zalo-mark" aria-hidden="true">Zalo</span>Nhắn tin qua Zalo
+          <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+        </a>
+        <a href="https://www.facebook.com/100004637940665" target="_blank" rel="noopener noreferrer" class="network">
+          <svg class="fb-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#0866ff"/><path fill="white" d="M18.4 31.8V20.4h3.9l.75-4.6H18.4v-3c0-1.28.63-2.54 2.71-2.54h2.14V6.32a25 25 0 0 0-3.79-.34c-3.86 0-6.34 2.33-6.34 6.58v3.24H9v4.6h4.12v11.34a16 16 0 0 0 5.28.06Z"/></svg>
+          Mở Facebook của THT
+          <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+        </a>
+        <figure>
+          <figcaption>Hoặc quét mã bằng Zalo</figcaption>
+          <img src="assets/zalo.png" width="403" height="377" alt="Mã QR liên hệ THT qua Zalo">
+        </figure>
+      </div>
+    </dialog>
+    <dialog id="gallery-dialog" aria-labelledby="slide-title">
+      <div class="viewer">
+        <div class="heading"><h2 id="slide-title"></h2><button class="round" id="close-button" aria-label="Đóng ảnh" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+        <div id="zoom"></div>
+        <div class="heading"><span id="slide-number"></span><div class="controls"><button class="round" id="shot-theme" aria-label="Xem ảnh giao diện tối"></button><button class="round" id="magnify" aria-label="Phóng to giao diện" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button><button class="round prev" aria-label="Giao diện trước"><svg class="icon" aria-hidden="true"><use href="#left"/></svg></button><button class="round next" aria-label="Giao diện tiếp theo"><svg class="icon" aria-hidden="true"><use href="#right"/></svg></button></div></div>
+        <p id="slide-desc" aria-live="polite"></p>
+      </div>
+    </dialog>
+    <section id="cai-dat" class="guide">
+      <div class="wrap section columns">
+        <div>
+          <h2>Hướng dẫn cài đặt</h2>
+          <p>Mở ADB bằng USB và cài Tafi Auto từ gói ZIP tương thích.</p>
+          <a class="source" href="#ma-menu">Mã menu ẩn →</a>
+          <a class="source" href="#xem-ip">Xem IP Wi-Fi trên xe →</a>
+          <a class="source" href="#khoi-dong-lai">Khởi động lại màn hình <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a>
+          <a class="source" href="#cai-app">Cài thêm APK và XAPK <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a>
+          <a class="source" href="https://developer.android.com/tools/adb" target="_blank" rel="noopener">Tài liệu ADB của Android <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a>
+        </div>
+        <div class="steps">
+          <details id="chuan-bi" open>
+            <summary><span>1</span>Kiểm tra đầu xe và gói cài đặt<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+            <div class="step-body"><p>Đỗ xe an toàn và giữ nguồn điện ổn định. Trên màn hình EX2, mở <strong>Cài đặt xe → Xe của tôi</strong>. Đối chiếu mã đầu xe IHU629G và phiên bản phần mềm với thông tin người cấp gói xác nhận.</p>
+<p>Chuẩn bị máy tính và USB trống, ưu tiên 8–32 GB. Nếu dùng USB lớn hơn, xem cách định dạng FAT32 ở <a href="#tao-usb">bước 2</a>.</p>
+<div class="usb-package"><div><strong>Tafi Auto 1.0.67 · 106,31 MiB</strong><br>Gói USB 3C6025_SW0E22H đã có APK bên trong.</div><a class="btn accent usb-download" href="https://github.com/tafiapp/tafiapp.github.io/releases/download/v1.0.67/3C6025_SW0E22H_TafiAuto.zip" download><svg class="icon" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Tải ZIP 1.0.67</a></div>
+<p>Ảnh giao diện trên trang chụp từ bản 1.0.64. Một số tính năng có thể khác bản 1.0.67 trong gói tải xuống.</p>
+<p class="note">Hướng dẫn USB tham khảo cho Flyme Auto E 1.8.0 bản 1111 và 1114. Việc sửa đổi phần mềm có thể ảnh hưởng đến bảo hành. Nếu chưa xác nhận đúng gói cho xe, hãy dừng tại đây.</p>
+            <a class="continue" href="#tao-usb">Bước tiếp theo <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a></div>
+          </details>
+          <details id="tao-usb" >
+            <summary><span>2</span>Định dạng USB FAT32 và chép gói cài đặt<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+            <div class="step-body"><p><strong>Sao lưu dữ liệu trước khi định dạng.</strong> Thao tác này sẽ xóa toàn bộ dữ liệu trên USB. Bỏ qua bước định dạng nếu USB đã ở định dạng FAT32.</p>
+<div class="choices"><button data-os="win" aria-pressed="true">Windows</button><button data-os="mac" aria-pressed="false">macOS</button></div>
+<div id="format">
+  <p>Mở <strong>This PC</strong>, nhấp chuột phải vào USB rồi chọn <strong>Properties</strong>. Ghi nhớ ký tự ổ và dung lượng. Nếu <strong>File system</strong> đã là <strong>FAT32</strong>, chuyển thẳng đến phần chép gói bên dưới.</p>
+  <div class="choices usb-size" role="group" aria-label="Dung lượng USB">
+    <button type="button" aria-pressed="true" aria-controls="usb-small">USB ≤ 32 GB</button>
+    <button type="button" aria-pressed="false" aria-controls="usb-large">USB &gt; 32 GB</button>
+  </div>
+  <div id="usb-small">
+    <h3>Định dạng trực tiếp trên Windows</h3>
+    <ol>
+      <li>Trong <strong>This PC</strong>, nhấp chuột phải vào đúng ổ USB và chọn <strong>Format…</strong></li>
+      <li>Ở <strong>File system</strong>, chọn <strong>FAT32</strong>. Giữ kích thước phân bổ mặc định và chọn <strong>Quick Format</strong>. Nếu không thấy FAT32, chọn thẻ <strong>USB &gt; 32 GB</strong> ở trên để dùng GUIFormat.</li>
+      <li>Kiểm tra lại ổ đã chọn và bản sao lưu. Nhấn <strong>Start → OK</strong>. Khi thấy <strong>Format Complete</strong>, nhấn <strong>OK → Close</strong>.</li>
+    </ol>
+  </div>
+  <div id="usb-large" hidden>
+    <h3>Định dạng bằng GUIFormat của Ridgecrop</h3>
+    <p>Dùng cách này cho USB 64 GB, 128 GB hoặc lớn hơn khi Windows không có tùy chọn FAT32.</p>
+    <ol>
+      <li>Mở <a href="https://ridgecrop.co.uk/index.htm?guiformat.htm" target="_blank" rel="noopener noreferrer">trang GUIFormat của Ridgecrop ↗</a>. Nhấp vào <strong>ảnh cửa sổ FAT32 Format</strong> trên trang để tải <strong>guiformat.exe</strong>.</li>
+      <li>Đóng các cửa sổ và ứng dụng đang dùng USB. Mở tệp vừa tải và xác nhận quyền quản trị nếu Windows yêu cầu.</li>
+      <li>Ở <strong>Drive</strong>, đối chiếu ký tự ổ và dung lượng với USB trong This PC. Giữ nguyên <strong>Allocation unit size</strong> mặc định và chọn <strong>Quick Format</strong>.</li>
+      <li>Sau khi chắc chắn đã chọn đúng USB và sao lưu xong, nhấn <strong>Start</strong> rồi xác nhận. Chờ định dạng hoàn tất mới nhấn <strong>Close</strong>.</li>
+    </ol>
+    <p>Nếu xe không nhận USB lớn dù đã định dạng FAT32, hãy thử USB 8–32 GB.</p>
+  </div>
+  <p>Mở lại <strong>Properties</strong> của USB và kiểm tra <strong>File system</strong> hiển thị <strong>FAT32</strong> trước khi chép tệp.</p>
+</div>
+<div id="format-mac" hidden>
+  <p>Mở <strong>Disk Utility → View → Show All Devices</strong>. Chọn đúng USB theo tên và dung lượng, bấm <strong>Erase</strong>. Chọn <strong>MS-DOS (FAT)</strong> và <strong>Master Boot Record</strong>. Kiểm tra lại bản sao lưu rồi chọn <strong>Erase → Done</strong>.</p>
+</div>
+<h3>Chép gói cài đặt vào USB</h3>
+<p>Giải nén gói ngoài một lần. Chép nguyên thư mục chứa <strong>OS</strong> vào thư mục gốc USB. Giữ nguyên tên thư mục đi kèm gói, kể cả khi có hậu tố phiên bản. Ví dụ với gói Tafi Auto:</p>
+<div class="tree"><svg class="icon" aria-hidden="true"><use href="#usb"/></svg> USB<div><svg class="icon" aria-hidden="true"><use href="#folder"/></svg> 3C6025_SW0E22H<div><svg class="icon" aria-hidden="true"><use href="#folder"/></svg> OS<div>update.zip</div></div></div></div>
+<p>Giữ nguyên <strong>update.zip</strong>. Nếu có APK rời, lưu trên máy tính để dùng ở bước 5. Chọn Eject rồi rút USB.</p>
+            <a class="continue" href="#mo-adb">Bước tiếp theo <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a></div>
+          </details>
+          <details id="mo-adb" >
+            <summary><span>3</span>Mở ADB bằng USB trên EX2<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+            <div class="step-body"><p>Đỗ xe an toàn, giữ nguồn điện ổn định và dùng USB đã chuẩn bị ở <a href="#tao-usb">bước 2</a>. USB chứa gói kích hoạt ADB, sau đó máy tính kết nối với xe qua Wi-Fi riêng.</p>
+<ol>
+<li>Cắm USB vào cổng dữ liệu của xe. Chờ màn hình báo đã nhận USB.</li>
+<li>Ngắt Bluetooth với điện thoại. Mở <strong>Ứng dụng → Điện thoại</strong> trên xe. Chỉ sử dụng mã hợp lệ dành cho xe của bạn.
+  <div class="support" id="ma-menu">
+    <h3>Mã menu ẩn</h3>
+    <p><strong>Công thức</strong> <code>#*</code> + (tháng + 10) + ngày + giờ theo định dạng 12 giờ. Mỗi phần số có hai chữ số. Phút không tính. Mã có hiệu lực từ đầu giờ đến khi sang giờ tiếp theo.</p>
+    <p>Đối chiếu đồng hồ trên xe với thời gian của thiết bị bạn đang dùng.</p>
+    <div class="device-time">
+      <time id="local-time"></time>
+      <span>Giờ thiết bị</span>
+    </div>
+    <div class="car-time">
+      <label for="car-date">Ngày trên xe<input id="car-date" type="date" autocomplete="off"></label>
+      <label for="car-time">Giờ trên xe<input id="car-time" type="time" autocomplete="off"></label>
+      <button type="button" class="btn secondary" id="clock-now">Dùng giờ hiện tại</button>
+    </div>
+    <small id="clock-status" role="status"></small>
+    <label for="issued-code">Mã đã cấp</label>
+    <div class="issued-row">
+      <input id="issued-code" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="#*••••••" readonly aria-describedby="issued-hint">
+      <button class="btn accent" id="copy-issued" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>Sao chép</button>
+    </div>
+    <small id="issued-hint" role="status">Mã tự cập nhật theo ngày và giờ đã chọn ở trên.</small>
+  </div>
+</li>
+<li>Chọn <strong>U盘升级</strong> (cập nhật qua USB) khi đã đối chiếu đúng gói. Nếu tên mục hoặc màn hình khác hướng dẫn, dừng lại để xác minh.</li>
+<li>Chờ xe kiểm tra gói và hoàn tất cập nhật. Giữ nguyên USB và nguồn điện trong suốt quá trình.</li>
+</ol>
+<p>Kiểm tra kết quả theo hướng dẫn đi kèm ZIP. Nếu gói báo lỗi, ghi lại thông báo để người cấp gói xác nhận trước khi tiếp tục.</p>
+              <h3 id="khoi-dong-lai" tabindex="-1">Khởi động lại màn hình EX2</h3>
+              <p>Chỉ thực hiện khi xe đã đỗ an toàn ở số P và gói cài đặt đã báo hoàn tất. Nếu màn hình tự khởi động lại, hãy chờ xe khởi động xong và chuyển sang bước 4.</p>
+              <figure class="steering-guide">
+                <svg viewBox="1135 96 715 555" role="img" aria-label="Nút lùi bài được khoanh đỏ ở bên trái phím giữa, ngay dưới chú mèo">
+                  <image href="assets/screens/steering.png" width="1920" height="1080"/>
+                  <path d="M1388 505h25" stroke="#d42134" stroke-width="5"/>
+                  <circle cx="1449" cy="505" r="36" fill="none" stroke="white" stroke-width="11"/>
+                  <circle cx="1449" cy="505" r="36" fill="none" stroke="#d42134" stroke-width="7"/>
+                  <rect x="1150" y="469" width="240" height="72" rx="36" fill="#bc182a"/>
+                  <text x="1270" y="516" text-anchor="middle" fill="white" font-size="30" font-weight="600">Nút lùi bài</text>
+                </svg>
+                <figcaption>Nút lùi bài nằm bên trái phím giữa trên vô lăng.</figcaption>
+              </figure>
+              <ol>
+                <li>Đạp phanh để xe bật lên rồi thả chân phanh. <strong>Không cần giữ phanh.</strong></li>
+                <li>Nhấn giữ <strong>nút lùi bài khoảng 15 giây</strong>. Khi màn hình tắt đen, thả nút và chờ màn hình khởi động lại.</li>
+                <li>Khi giao diện chính đã hiện trở lại, rút USB theo hướng dẫn của gói cài đặt.</li>
+              </ol>
+              <p class="note">Thao tác này khởi động lại màn hình trung tâm. Không chọn khôi phục cài đặt gốc.</p>
+              <a class="continue" href="#xem-ip">Tiếp theo · Xem IP Wi-Fi →</a>
+            </div>
+          </details>
+          <details id="xem-ip">
+            <summary><span>4</span>Mở Tafi Auto và xem IP Wi-Fi<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+            <div class="step-body">
+              <ol>
+                <li>Kết nối màn hình xe và điện thoại hoặc máy tính vào cùng một mạng Wi-Fi riêng.</li>
+                <li>Trên xe, mở danh sách ứng dụng, chọn <strong>Tafi Auto → Tổng quan</strong>.</li>
+                <li>Ghi lại dãy số ở ô <strong>IP Wi-Fi</strong> được khoanh xanh bên dưới. Dùng IP trên xe của bạn cho bước 5.</li>
+              </ol>
+              <a class="guide-shot " href="assets/guide/ip.png" target="_blank" rel="noopener" aria-label="Xem ảnh đầy đủ · Tổng quan và ô IP Wi-Fi ở hàng dưới">
+                <svg viewBox="0 92 1920 896" role="img" aria-label="Tổng quan và ô IP Wi-Fi ở hàng dưới"><image href="assets/guide/ip.png" width="1920" height="1080"/><rect x="1032" y="625" width="326" height="125" rx="32" stroke="#105de8" stroke-width="9" fill="none"/></svg>
+              </a>
+              <svg class="ip-detail" viewBox="1045 635 300 103" role="img" aria-label="Ảnh phóng to ô IP Wi-Fi mẫu"><image href="assets/guide/ip.png" width="1920" height="1080"/></svg>
+              <small>Ảnh từ máy ảo. Chạm vào ảnh để xem toàn màn hình.</small>
+              <p>Nếu ô IP hiện dấu gạch ngang, hãy kiểm tra kết nối Wi-Fi. Nếu chưa có Tafi Auto, mở phần Wi-Fi trong cài đặt của xe và xem địa chỉ IP trong chi tiết mạng đang kết nối.</p>
+              <a class="continue" href="#kiem-tra">Tiếp theo · Cài APK qua ADB →</a>
+            </div>
+          </details>
+          <details id="kiem-tra">
+            <summary><span>5</span>Cài APK qua điện thoại hoặc máy tính<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+            <div class="step-body">
+              <p>Chỉ dùng ADB trên xe của bạn khi gói đã bật kết nối Wi-Fi qua cổng <strong>5555</strong>. Nếu Tafi Auto đã cài sẵn, bạn có thể <a href="#cai-app">cài APK hoặc XAPK bằng USB hay QR</a>.</p>
+              <h3>Điện thoại Android</h3>
+              <ol>
+                <li>Lưu APK trên điện thoại. Mở <a href="https://sisik.eu/blog/android/bugjaeger/sideload-apk-files" target="_blank" rel="noopener">Bugjaeger</a> và chọn kết nối qua Wi-Fi.</li>
+                <li>Nhập <strong>IP Wi-Fi</strong> ở bước 4 và cổng <strong>5555</strong>, nhấn <strong>Connect</strong>. Nếu xe hỏi quyền, chỉ chấp nhận kết nối từ điện thoại của bạn.</li>
+                <li>Chọn đúng thiết bị theo IP, mở <strong>Packages → +</strong>, chọn một tệp APK và xác nhận. Đợi cài xong, kiểm tra ứng dụng trên xe rồi ngắt kết nối.</li>
+              </ol>
+              <h3>Máy tính</h3>
+              <p>Tải và giải nén <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">Android SDK Platform-Tools</a>. Chép APK cần cài vào thư mục <strong>platform-tools</strong> và đổi tên thành <strong>UngDung.apk</strong>.</p>
+              <div class="choices"><button data-os="win" aria-pressed="true">Windows CMD</button><button data-os="mac" aria-pressed="false">macOS</button></div>
+              <p id="cmd-help">Mở thư mục <strong>platform-tools</strong> trong File Explorer. Gõ <strong>cmd</strong> vào thanh địa chỉ rồi nhấn Enter.</p>
+              <p id="terminal-help" hidden>Mở Terminal tại thư mục <strong>platform-tools</strong>.</p>
+              <p>Nhập IP để hiện từng lệnh. Sau lệnh đầu tiên, chỉ xác nhận quyền trên xe nếu đúng máy tính của bạn.</p>
+<label for="ip">Địa chỉ IP của màn hình xe</label>
+<input id="ip" autocomplete="off" inputmode="decimal" placeholder="Ví dụ 192.168.1.25" aria-describedby="ip-hint">
+<small id="ip-hint" role="status">Nhập IP để tạo lệnh trên trình duyệt. Trang không kết nối với xe.</small>
+<div id="commands" hidden></div>
+<p>Sau khi hoàn tất, hãy ngắt kết nối và tắt ADB theo hướng dẫn của người cung cấp gói.</p>
+              <a class="continue" href="#cai-app">Cài thêm ứng dụng <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a>
+            </div>
+          </details>
+          <details id="cai-app">
+            <summary><span>6</span>Cài thêm APK và XAPK trong Tafi Auto<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+            <div class="step-body">
+              <p>Khi xe đã đỗ, mở <strong>Tafi Auto → Ứng dụng</strong>. Chuẩn bị tệp từ nguồn tin cậy, tương thích với Android 9. Giữ nguyên tệp <strong>.xapk</strong>, không giải nén hoặc đổi đuôi.</p>
+              <div class="choices install-method" role="group" aria-label="Cách cài ứng dụng">
+                <button aria-pressed="true" aria-controls="install-usb">Cài từ USB</button>
+                <button aria-pressed="false" aria-controls="install-qr">Cài qua QR</button>
+              </div>
+              <svg class="app-guide" viewBox="377 94 785 184" role="img" aria-label="Hai nút Cài từ USB và Cài qua QR ở hàng trên cùng trong mục Ứng dụng">
+                <image href="assets/screens/apps.png" width="1920" height="1080"/>
+                <rect id="install-focus" x="394" y="101" width="370" height="80" rx="14" stroke="#105de8" stroke-width="4" fill="none"/>
+              </svg>
+              <ol id="install-usb">
+                <li>Chép tệp APK hoặc XAPK vào USB lưu trữ. Nên dùng USB khác với chiếc đã dùng để cập nhật màn hình ở bước 2.</li>
+                <li>Cắm USB vào cổng dữ liệu của xe. Trong mục <strong>Ứng dụng</strong>, chọn <strong>Cài từ USB</strong>.</li>
+                <li>Trong cửa sổ <strong>Chọn gói cài đặt</strong>, mở USB và chọn tệp. Nếu chưa thấy gói, nhấn <strong>Tìm tệp</strong> để quét bộ nhớ và USB.
+                  <a class="guide-shot " href="assets/guide/picker.png" target="_blank" rel="noopener" aria-label="Xem ảnh đầy đủ · Cửa sổ Chọn gói cài đặt và nút Tìm tệp">
+                <svg viewBox="840 788 570 128" role="img" aria-label="Cửa sổ Chọn gói cài đặt và nút Tìm tệp"><image href="assets/guide/picker.png" width="1920" height="1080"/><rect x="958" y="828" width="290" height="68" rx="12" stroke="#105de8" stroke-width="6" fill="none"/></svg>
+              </a>
+                </li>
+                <li>Chạm vào một tệp <strong>.apk</strong> hoặc <strong>.xapk</strong> trong kết quả.
+                  <a class="guide-shot " href="assets/guide/files.png" target="_blank" rel="noopener" aria-label="Xem ảnh đầy đủ · Kết quả tìm tệp DongHo.apk và DongHo.xapk">
+                <svg viewBox="389 205 552 280" role="img" aria-label="Kết quả tìm tệp DongHo.apk và DongHo.xapk"><image href="assets/guide/files.png" width="1920" height="1080"/></svg>
+              </a>
+                  <small>Ảnh chụp Tafi Auto trên máy ảo dùng tệp mẫu trong bộ nhớ trong. Trên xe, chọn đường dẫn của USB.</small>
+                </li>
+              </ol>
+              <ol id="install-qr" hidden>
+                <li>Lưu tệp APK hoặc XAPK trên điện thoại. Kết nối điện thoại và màn hình xe vào cùng một mạng Wi-Fi riêng.</li>
+                <li>Chọn <strong>Cài qua QR</strong> trong Tafi Auto. Dùng camera điện thoại quét mã trên màn hình xe và mở trang gửi tệp.
+                  <a class="guide-shot compact" href="assets/guide/qr.png" target="_blank" rel="noopener" aria-label="Xem ảnh đầy đủ · Cửa sổ Cài qua mã QR trên xe">
+                <svg viewBox="682 209 556 684" role="img" aria-label="Cửa sổ Cài qua mã QR trên xe"><image href="assets/guide/qr.png" width="1920" height="1080"/></svg>
+              </a>
+                  <small>Quét mã đang hiện trên xe. Mã trong ảnh đã hết hiệu lực.</small>
+                </li>
+                <li>Trong mục <strong>Tệp ứng dụng</strong> trên điện thoại, chọn APK hoặc XAPK rồi nhấn <strong>Gửi tệp</strong>.
+                  <a class="guide-shot compact" href="assets/guide/phone.png" target="_blank" rel="noopener" aria-label="Xem ảnh đầy đủ · Chọn tệp DongHo.xapk và nhấn Gửi tệp">
+                <svg viewBox="25 620 535 410" role="img" aria-label="Chọn tệp DongHo.xapk và nhấn Gửi tệp"><image href="assets/guide/phone.png" width="585" height="1209"/></svg>
+              </a>
+                </li>
+                <li>Giữ trang mở đến khi hiện <strong>Đã nhận tệp</strong>, rồi quay lại màn hình xe.
+                  <a class="guide-shot compact" href="assets/guide/sent.png" target="_blank" rel="noopener" aria-label="Xem ảnh đầy đủ · Điện thoại báo đã nhận tệp">
+                <svg viewBox="25 905 535 150" role="img" aria-label="Điện thoại báo đã nhận tệp"><image href="assets/guide/sent.png" width="585" height="1242"/></svg>
+              </a>
+                </li>
+              </ol>
+              <h3>Xác nhận trên màn hình xe</h3>
+              <p>Kiểm tra tên ứng dụng, tên gói, phiên bản và chữ ký. Nếu thông tin đúng, chọn <strong>Cài đặt</strong> hoặc <strong>Cập nhật</strong>. Chờ cài xong rồi tìm ứng dụng trong danh sách.</p>
+              <a class="guide-shot " href="assets/guide/confirm.png" target="_blank" rel="noopener" aria-label="Xem ảnh đầy đủ · Hộp thoại Cài ứng dụng trên màn hình xe">
+                <svg viewBox="481 388 958 327" role="img" aria-label="Hộp thoại Cài ứng dụng trên màn hình xe"><image href="assets/guide/confirm.png" width="1920" height="1080"/></svg>
+              </a>
+              <p class="note">Nếu Tafi Auto báo chữ ký không khớp, hãy dừng và tìm bản cập nhật từ nhà phát hành ban đầu. Nếu có yêu cầu kích hoạt tính năng, kiểm tra quyền trong mục Giới thiệu.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section id="hoi-dap" class="wrap section columns">
+      <h2>Câu hỏi thường gặp</h2>
+      <div class="answers">
+        <details><summary>Tôi có thể tải gói cài đặt ở đâu?<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p>Chọn <a href="#chuan-bi">Bước 1</a> để kiểm tra phiên bản đầu xe rồi tải gói USB Tafi Auto 1.0.67. Gói đã chứa APK.</p></details>
+        <details><summary>Tôi có thể cài Tafi Auto trên điện thoại không?<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p>Tafi Auto được thiết kế cho màn hình trung tâm Geely EX2 dùng đầu IHU629G, Android 9. Bạn có thể dùng điện thoại để đọc hướng dẫn, nhưng ứng dụng chỉ chạy trên đầu xe tương thích.</p></details>
+        <details><summary>Vì sao xe không nhận USB?<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p>Kiểm tra cổng truyền dữ liệu, định dạng FAT32 và vị trí thư mục. Nếu mở USB thấy hai lớp thư mục cùng tên, hãy đưa thư mục chứa OS ra ngoài cùng. Không đổi tên thư mục để ép xe nhận gói khác phiên bản.</p></details>
+        <details><summary>ADB báo offline hoặc unauthorized thì xử lý thế nào?<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p>Hãy chờ đầu xe khởi động xong. Kiểm tra lại địa chỉ IP và mạng Wi-Fi riêng của hai thiết bị. Với unauthorized, chỉ xác nhận khi màn hình xe hỏi quyền cho đúng máy tính của bạn. Nếu vẫn lỗi, dừng lại và liên hệ người cấp gói.</p></details>
+        <details><summary>Cài xong có nên để ADB mở không?<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p>Hãy tắt gỡ lỗi và thu hồi quyền của máy tính khi không còn dùng. Lệnh adb disconnect chỉ ngắt phiên trên máy tính. Nếu gói USB giữ cổng ADB mở sau khi khởi động, hãy hỏi người cấp gói cách tắt phù hợp và tránh kết nối mạng công cộng.</p></details>
+        <details><summary>Cập nhật báo lỗi hoặc không thấy Tafi Auto?<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p>Chụp lại thông báo, mã phiên bản và gửi cho người cấp gói. Không mặc định rằng thông báo lỗi là cài thành công. Không rút USB khi xe còn đang ghi dữ liệu và không thử lại bằng gói của phiên bản khác.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><a href="#gioi-thieu" class="brand"><img src="assets/tafi.png" width="42" height="42" alt="">Tafi Auto</a><span>Ứng dụng độc lập dành cho Geely EX2</span><a href="#gioi-thieu" class="round" aria-label="Về đầu trang"><svg class="icon" aria-hidden="true"><use href="#up"/></svg></a></div></footer>
+</body>
+</html>
+
+
+
+

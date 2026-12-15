@@ -72,7 +72,7 @@ function preview(item, dark = root.classList.contains('dark')) {
   return '<span class="device"><img class="screen" data-id="'+item.id+'" width="1920" height="896" src="'+screenshot(item.id,dark)+'" alt="Màn hình '+item.title+' trong Tafi Auto"></span>';
 }
 const contact = $('#contact');
-$('#open-contact').onclick = () => contact.showModal();
+$('#header-contact').onclick = $('#open-contact').onclick = () => contact.showModal();
 $('#close-contact').onclick = () => contact.close();
 contact.onclick = e => { if (e.target === contact) contact.close(); };
 

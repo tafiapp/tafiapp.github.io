@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Khám phá Tafi Auto trên màn hình Geely Coolray 2026. Xem giao diện sáng tối, hướng dẫn cài đặt và cách thêm ứng dụng qua USB hoặc mã QR.">
+  <title>Tafi Auto cho Geely Coolray 2026 – Giao diện và hướng dẫn cài đặt</title>
+  <link rel="icon" href="assets/tafi.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="screens.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="usb" viewBox="0 0 24 24"><path d="m12 2-3 4h6l-3-4Zm0 4v13M5 9v4l7 4m0-3 6-4V7"/><circle cx="5" cy="8" r="1.5"/><circle cx="12" cy="20" r="2"/><path d="M17 5h3v3h-3z"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 13A9 9 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="hamburger" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path fill="currentColor" stroke="none" d="M10 7.7 16.5 12 10 16.3z"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M15 4h5v5M4 15v5h5M4 9V4h5m6 16h5v-5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M2 7v12h20V6H11L9 4H2v3Z"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="headset" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v5a5 5 0 0 1-5 5h-3"/><rect x="3" y="11" width="4.5" height="7" rx="2"/><rect x="16.5" y="11" width="4.5" height="7" rx="2"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  </svg>
+  <a class="skip" href="#gioi-thieu">Đến nội dung chính</a>
+  <header>
+    <div class="wrap bar">
+      <a href="#gioi-thieu" class="brand"><img src="assets/tafi.png" width="42" height="42" alt="">Tafi Auto</a>
+      <nav id="nav" aria-label="Điều hướng chính">
+        <a href="#gioi-thieu" aria-current="location">Giới thiệu</a>
+        <a href="#giao-dien">Giao diện</a>
+        <a href="#cai-dat">Hướng dẫn</a>
+        <a class="mobile-adb" href="#cai-app">Cài app qua USB</a>
+        <a href="#hoi-dap">Hỏi đáp</a>
+      </nav>
+      <div class="tools">
+        <button class="round" id="theme" aria-label="Bật giao diện tối"><svg class="icon" aria-hidden="true"><use href="#moon"/></svg></button>
+        <button type="button" class="btn secondary" id="header-contact" aria-label="Hỗ trợ cài đặt" aria-haspopup="dialog" aria-controls="contact"><svg class="icon" aria-hidden="true"><use href="#headset"/></svg><span>Hỗ trợ cài đặt</span></button>
+        <a href="#cai-app" class="btn accent"><svg class="icon" aria-hidden="true"><use href="#usb"/></svg>Cài app qua USB</a>
+        <button class="round" aria-controls="nav" aria-expanded="false" id="menu" aria-label="Mở menu"><svg class="icon" aria-hidden="true"><use href="#hamburger"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="gioi-thieu" class="hero" aria-label="Giới thiệu">
+      <img src="assets/hero_overview.webp" class="landscape" alt="Hình nền xe và mèo trong mục Tổng quan của Tafi Auto" fetchpriority="high">
+      <div class="wrap">
+        <div class="intro">
+          <h1>Tafi Auto<br>cho <span>Coolray 2026</span></h1>
+          <p>Theo dõi mức xăng, xem chi phí nhiên liệu và tùy chỉnh phím vô lăng ngay trên màn hình xe.</p>
+          <div class="actions">
+            <a class="btn accent usb-download" href="#nhan-goi"><svg class="icon" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Tải file cài đặt</a>
+            <a class="btn secondary" href="#cai-dat"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Hướng dẫn cài đặt</a>
+            <button class="btn secondary" id="watch"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Xem giao diện</button>
+            <button class="btn secondary" id="open-contact" aria-haspopup="dialog" aria-controls="contact"><svg class="icon" aria-hidden="true"><use href="#headset"/></svg>Hỗ trợ cài đặt</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="giao-dien" class="wrap section" aria-labelledby="gallery-title">
+      <div class="heading">
+        <div>
+          <h2 id="gallery-title">Giao diện ứng dụng</h2>
+          <p class="release">Tafi Auto 1.0.13 · Coolray 2026</p>
+        </div>
+        <div class="modes" role="group" aria-label="Chế độ hiển thị">
+          <button data-theme="light"><svg class="icon" aria-hidden="true"><use href="#sun"/></svg>Sáng</button>
+          <button data-theme="dark"><svg class="icon" aria-hidden="true"><use href="#moon"/></svg>Tối</button>
+        </div>
+        <div class="controls"><button class="round prev" aria-label="Giao diện trước"><svg class="icon" aria-hidden="true"><use href="#left"/></svg></button><button class="round next" aria-label="Giao diện tiếp theo"><svg class="icon" aria-hidden="true"><use href="#right"/></svg></button></div>
+      </div>
+      <div id="gallery" aria-label="Các màn hình Tafi Auto"></div>
+      <div class="gallery-actions">
+        <button id="view-all" aria-expanded="false" aria-controls="gallery">Xem tất cả màn hình</button>
+      </div>
+      <span class="sr" id="progress" role="status"></span>
+      <p class="caption">Ảnh chụp Tafi Auto 1.0.13 trên giả lập Coolray 2026 (IHU689G). Thông số xe chỉ mang tính minh họa.</p>
+    </section>
+    <dialog id="contact" aria-labelledby="contact-title">
+      <div class="contact-body">
+        <div class="heading">
+          <h2 id="contact-title">Hỗ trợ cài đặt</h2>
+          <button class="round" id="close-contact" aria-label="Đóng hỗ trợ" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+        </div>
+        <p>Liên hệ THT để kiểm tra phiên bản màn hình và được hướng dẫn cài Tafi Auto trên Geely Coolray 2026.</p>
+        <a href="https://zalo.me/0784353456" target="_blank" rel="noopener noreferrer" class="network">
+          <span class="zalo-mark" aria-hidden="true">Zalo</span>Nhắn tin qua Zalo
+          <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+        </a>
+        <a href="https://www.facebook.com/100004637940665" target="_blank" rel="noopener noreferrer" class="network">
+          <svg class="fb-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#0866ff"/><path fill="white" d="M18.4 31.8V20.4h3.9l.75-4.6H18.4v-3c0-1.28.63-2.54 2.71-2.54h2.14V6.32a25 25 0 0 0-3.79-.34c-3.86 0-6.34 2.33-6.34 6.58v3.24H9v4.6h4.12v11.34a16 16 0 0 0 5.28.06Z"/></svg>
+          Mở Facebook của THT
+          <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+        </a>
+        <figure>
+          <figcaption>Hoặc quét mã bằng Zalo</figcaption>
+          <img src="assets/zalo.png?v=0784353456" width="396" height="396" alt="Mã QR liên hệ THT qua Zalo">
+        </figure>
+      </div>
+    </dialog>
+    <dialog id="gallery-dialog" aria-labelledby="slide-title">
+      <div class="viewer">
+        <div class="heading"><h2 id="slide-title"></h2><button class="round" id="close-button" aria-label="Đóng ảnh" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+        <div id="zoom"></div>
+        <div class="heading"><span id="slide-number"></span><div class="controls"><button class="round" id="shot-theme" aria-label="Xem ảnh giao diện tối"></button><button class="round" id="magnify" aria-label="Phóng to giao diện" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button><button class="round prev" aria-label="Giao diện trước"><svg class="icon" aria-hidden="true"><use href="#left"/></svg></button><button class="round next" aria-label="Giao diện tiếp theo"><svg class="icon" aria-hidden="true"><use href="#right"/></svg></button></div></div>
+        <p id="slide-desc" aria-live="polite"></p>
+      </div>
+    </dialog>
+    <section id="cai-dat" class="guide">
+      <div class="wrap section columns">
+        <div>
+          <h2>Hướng dẫn cài đặt</h2>
+          <p>Kiểm tra phiên bản màn hình Coolray 2026 và chọn gói cài đặt phù hợp.</p>
+          <a class="source" href="#nhan-goi">Gói cài đặt Coolray 2026 →</a>
+          <a class="source" href="#kiem-tra">Kiểm tra phiên bản →</a>
+          <a class="source" href="#xem-ip">Xem IP Wi-Fi trên xe →</a>
+          <a class="source" href="#cai-app">Cài thêm APK và XAPK <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a>
+          <button class="source" aria-haspopup="dialog" aria-controls="contact">Liên hệ hỗ trợ <svg class="icon" aria-hidden="true"><use href="#right"/></svg></button>
+        </div>
+        <div class="steps">
+          <details id="chuan-bi" open>
+            <summary><span>1</span>Kiểm tra đầu xe và gói cài đặt<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+            <div class="step-body">
+              <p>Khi xe đã đỗ, mở phần thông tin hệ thống trên màn hình trung tâm. Ghi lại mã đầu xe và phiên bản phần mềm. Các ảnh trên trang được chụp trên giả lập <strong>IHU689G</strong>.</p>
+              <div class="usb-package">
+                <div><strong>Tafi Auto · Coolray 2026</strong><br>Gói cài đặt sẽ được bổ sung sau.</div>
+                <a class="btn accent usb-download" href="#nhan-goi"><svg class="icon" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Tải file cài đặt</a>
+              </div>
+              <p class="note">Chỉ dùng gói dành cho đúng phiên bản màn hình Coolray 2026. Không dùng gói của EX2 hoặc Coolray 2025.</p>
+              <a class="continue" href="#nhan-goi">Bước tiếp theo <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a>
+            </div>
+          </details>
+          <details id="nhan-goi">
+            <summary><span>2</span>Tải file cài đặt cho Coolray 2026<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+            <div class="step-body">
+              <p><strong>Gói cài đặt Coolray 2026 chưa có trên trang.</strong> Khi có bản tải xuống, hướng dẫn cài đặt tương ứng sẽ xuất hiện tại đây.</p>
+              <p>Để kiểm tra xe có tương thích hay không, gửi cho THT đời xe, mã đầu xe và phiên bản phần mềm đã ghi ở bước 1.</p>
+              <button class="btn accent" id="guide-contact" aria-controls="contact" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#headset"/></svg>Hỗ trợ cài đặt</button>
+              <a class="continue" href="#kiem-tra">Đã cài Tafi Auto trên xe <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a>
+            </div>
+          </details>
+          <details id="kiem-tra">
+            <summary><span>3</span>Kiểm tra phiên bản Tafi Auto sau khi cài<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+            <div class="step-body">
+              <p>Mở <strong>Tafi Auto → Giới thiệu</strong>. Kiểm tra tên xe Geely Coolray và số phiên bản ở đầu trang. Ảnh minh họa dùng bản 1.0.13.</p>
+              <a class="guide-shot" href="assets/screens/info.png" target="_blank" rel="noopener">
+                <svg viewBox="386 92 800 202" role="img" aria-label="Phiên bản và tên xe trong mục Giới thiệu"><image href="assets/screens/info.png" width="1920" height="1080"/></svg>
+              </a>
+              <p>Chọn <strong>Kiểm tra cập nhật</strong> để xem có bản mới hay không. Nếu tên xe không đúng, liên hệ hỗ trợ trước khi tiếp tục.</p>
+              <a class="continue" href="#xem-ip">Bước tiếp theo <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a>
+            </div>
+          </details>
+          <details id="xem-ip">
+            <summary><span>4</span>Mở Tafi Auto và xem IP Wi-Fi<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+            <div class="step-body">
+              <p>Kết nối màn hình xe với Wi-Fi. Mở <strong>Tổng quan</strong> và tìm ô <strong>IP Wi-Fi</strong> ở hàng dưới, bên cạnh Tổng quãng đường.</p>
+              <a class="guide-shot" href="assets/screens/overview.png" target="_blank" rel="noopener">
+                <svg viewBox="388 660 980 152" role="img" aria-label="Vị trí ô IP Wi-Fi trên màn hình Coolray"><image href="assets/screens/overview.png" width="1920" height="1080"/><rect x="1040" y="672" width="312" height="118" rx="26" stroke="#105de8" stroke-width="6" fill="none"/></svg>
+              </a>
+              <p>Nếu ô này hiện dấu gạch ngang như trong ảnh, hãy kiểm tra kết nối Wi-Fi của xe rồi mở lại Tổng quan.</p>
+              <a class="continue" href="#chon-cach">Bước tiếp theo <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a>
+            </div>
+          </details>
+          <details id="chon-cach">
+            <summary><span>5</span>Chuẩn bị tệp trên điện thoại hoặc USB<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+            <div class="step-body">
+              <p>Các bước 5 và 6 dành cho xe đã có Tafi Auto. Chọn tệp <strong>.apk</strong> hoặc <strong>.xapk</strong> từ nhà phát hành ứng dụng và giữ nguyên đuôi tệp.</p>
+              <h3>Dùng điện thoại</h3>
+              <p>Lưu tệp vào điện thoại. Kết nối điện thoại và màn hình xe với cùng một mạng Wi-Fi riêng để gửi tệp qua mã QR.</p>
+              <h3>Dùng USB</h3>
+              <p>Chép tệp vào USB lưu trữ. Ghi nhớ tên tệp và thư mục để tìm nhanh trên màn hình xe.</p>
+              <a class="continue" href="#cai-app">Bước tiếp theo <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a>
+            </div>
+          </details>
+          <details id="cai-app">
+            <summary><span>6</span>Cài thêm APK và XAPK trong Tafi Auto<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+            <div class="step-body">
+              <p>Khi xe đã đỗ, mở <strong>Tafi Auto → Ứng dụng</strong>. Chọn cách cài để xem vị trí nút trên màn hình Coolray.</p>
+              <div class="choices install-method" role="group" aria-label="Cách cài ứng dụng">
+                <button aria-pressed="true" aria-controls="install-usb">Cài từ USB</button>
+                <button aria-pressed="false" aria-controls="install-qr">Cài qua QR</button>
+              </div>
+              <svg class="app-guide" viewBox="386 76 776 172" role="img" aria-label="Cài từ USB và Cài qua QR trong mục Ứng dụng">
+                <image href="assets/screens/apps.png" width="1920" height="1080"/>
+                <rect id="install-focus" x="404" y="84" width="366" height="83" rx="14" stroke="#105de8" stroke-width="4" fill="none"/>
+              </svg>
+              <ol id="install-usb">
+                <li>Cắm USB vào cổng dữ liệu trên xe.</li>
+                <li>Chọn <strong>Cài từ USB</strong>, mở thư mục trên USB rồi chọn tệp đã chuẩn bị.</li>
+                <li>Nếu chưa thấy tệp, mở <strong>Duyệt tệp USB</strong> để kiểm tra lại thư mục.</li>
+              </ol>
+              <ol id="install-qr" hidden>
+                <li>Chọn <strong>Cài qua QR</strong> rồi dùng điện thoại quét mã đang hiển thị trên xe.</li>
+                <li>Mở trang gửi tệp, chọn tệp ứng dụng trên điện thoại và nhấn <strong>Gửi tệp</strong>.</li>
+                <li>Chờ xe nhận xong tệp rồi quay lại màn hình trung tâm.</li>
+              </ol>
+              <h3>Xác nhận trên màn hình xe</h3>
+              <p>Kiểm tra tên ứng dụng và phiên bản. Nếu đúng, chọn <strong>Cài đặt</strong> hoặc <strong>Cập nhật</strong>. Chờ cài xong rồi tìm ứng dụng trong danh sách.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section id="hoi-dap" class="wrap section columns">
+      <h2>Câu hỏi thường gặp</h2>
+      <div class="answers">
+        <details><summary>Tôi có thể tải gói cài đặt ở đâu?<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p>Gói cho Coolray 2026 sẽ được bổ sung sau. Bạn có thể xem tình trạng phát hành và liên hệ hỗ trợ tại <a href="#nhan-goi">bước 2</a>.</p></details>
+        <details><summary>Có dùng chung gói EX2 hoặc Coolray 2025 được không?<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p>Không. Hãy đối chiếu mã đầu xe và phiên bản phần mềm với gói dành riêng cho Coolray 2026.</p></details>
+        <details><summary>Tôi có thể cài Tafi Auto trên điện thoại không?<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p>Tafi Auto dành cho màn hình trung tâm của xe. Bạn có thể dùng điện thoại để xem hướng dẫn và gửi tệp qua mã QR khi xe đã có Tafi Auto.</p></details>
+        <details><summary>Vì sao xe không nhận USB?<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p>Kiểm tra xem bạn đã cắm đúng cổng truyền dữ liệu chưa. Mở <strong>Ứng dụng → Duyệt tệp USB</strong> để kiểm tra xem xe có đọc được tệp hay không.</p></details>
+        <details><summary>Quét mã QR nhưng không gửi được tệp thì làm gì?<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p>Kiểm tra điện thoại và xe đang dùng cùng mạng Wi-Fi. Xem <a href="#xem-ip">IP Wi-Fi</a> trên xe, mở lại Cài qua QR rồi quét mã mới.</p></details>
+        <details><summary>Đổi giao diện sáng và tối ở đâu?<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p>Trong Tổng quan, chọn mặt trời để dùng giao diện sáng, mặt trăng để dùng giao diện tối hoặc biểu tượng màn hình để theo hệ thống.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><a href="#gioi-thieu" class="brand"><img src="assets/tafi.png" width="42" height="42" alt="">Tafi Auto</a><span>Ứng dụng độc lập dành cho Geely Coolray 2026</span><a href="#gioi-thieu" class="round" aria-label="Về đầu trang"><svg class="icon" aria-hidden="true"><use href="#up"/></svg></a></div></footer>
+</body>
+</html>

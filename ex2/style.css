@@ -34,7 +34,7 @@ button:active,.btn:active {transform:scale(.97)}
 .skip,.sr {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .skip:focus {clip-path:none;width:auto;height:auto;z-index:5;background:var(--bg);padding:1rem}
 header {position:sticky;top:0;background:var(--bg);z-index:4;box-shadow:0 1px 0 #142e5410}
-.bar,.brand,nav,.tools,.btn,.actions,.heading,.controls,.round,.version,footer .wrap,.source,.continue,.choices {display:flex;align-items:center}
+.bar,.brand,nav,.tools,.btn,.actions,.heading,.controls,.round,footer .wrap,.source,.continue,.choices {display:flex;align-items:center}
 .bar {height:var(--bar);justify-content:space-between}
 .brand {gap:10px;font-size:25px;letter-spacing:-1.05px;font-weight:800;white-space:nowrap}
 nav {align-self:stretch;gap:clamp(20px,3vw,52px);margin-left:4%}
@@ -73,8 +73,6 @@ nav a[aria-current]:after {content:"";position:absolute;bottom:14%;height:3px;ba
 .hero:after {content:"";background:linear-gradient(90deg,#f6faff99,#edf5ff75 31%,transparent 49%)}
 .dark .hero:after {background:linear-gradient(90deg,#0b182a 0%,#13233be8 38%,#13233b66 54%,#13233b25 100%)}
 .intro {padding:54px 0;width:45%}
-.version {font-size:14px;color:var(--blue);background:color-mix(in srgb,var(--bg) 74%,transparent);border:1px solid color-mix(in srgb,var(--blue) 19%,transparent);gap:10px;padding:6px 15px;border-radius:30px;font-weight:600;width:fit-content}
-.version:before {content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px #1d70fe15}
 h1 {font-size:clamp(52px,4.85vw,78px);letter-spacing:-.055em;line-height:1.13;font-weight:800;margin:20px 0}
 h1 span {color:var(--blue)}
 .intro p {font-size:clamp(16px,1.25vw,20px);line-height:1.7;max-width:26em;color:var(--body);text-wrap:pretty}
@@ -247,7 +245,6 @@ footer span {font-size:14px;color:var(--muted)}
   .dark .landscape {filter:brightness(.78)}
   .intro {padding:38px 0 2px;text-align:center;width:100%}
   .intro p {margin:auto;max-width:450px;font-size:16px}
-  .version {margin:auto;font-size:13px}
   h1 {font-size:clamp(38px,10vw,54px);margin:16px 0}
   .actions {justify-content:center;margin:24px auto 4px}
   .section {padding-block:42px}

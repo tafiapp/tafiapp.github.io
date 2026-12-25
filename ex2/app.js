@@ -5,20 +5,27 @@ const icon = id => '<svg class="icon" aria-hidden="true"><use href="#' + id + '"
 const root = document.documentElement;
 function theme(dark) {
   root.classList.toggle('dark', dark);
+  for (const button of all('[data-theme]')) {
+    button.setAttribute('aria-pressed',String(button.dataset.theme === (dark ? 'dark' : 'light')));
+  }
   all('#gallery .screen').forEach(img => { img.src = screenshot(img.dataset.id, dark); });
   $('#theme').innerHTML = icon(dark ? 'sun' : 'moon');
   $('#theme').setAttribute('aria-label', dark ? 'Bật giao diện sáng' : 'Bật giao diện tối');
 }
 let mode;
-try { mode = localStorage.getItem('tafi-theme'); } catch {}
+try { mode = localStorage.getItem('tafi-ex2-theme'); } catch {}
 const preference = matchMedia('(prefers-color-scheme:dark)');
 theme(mode ? mode === 'dark' : preference.matches);
 preference.addEventListener('change', e => { if (!mode) theme(e.matches); });
-$('#theme').onclick = () => {
-  mode = root.classList.contains('dark') ? 'light' : 'dark';
+function selectTheme(next) {
+  mode = next;
   theme(mode === 'dark');
-  try { localStorage.setItem('tafi-theme', mode); } catch {}
-};
+  try { localStorage.setItem('tafi-ex2-theme', mode); } catch {}
+}
+$('#theme').onclick = () => selectTheme(root.classList.contains('dark') ? 'light' : 'dark');
+for (const button of all('[data-theme]')) {
+  button.onclick = () => selectTheme(button.dataset.theme);
+}
 
 const nav = $('#nav');
 const menu = $('#menu');
@@ -49,33 +56,33 @@ function highlight() {
 }
 window.addEventListener('scroll', highlight, {passive:true});
 
-// Direct screen captures from the Android UI test, in the order of MainActivity.NAV_ORDER.
 const slides = [
-  ['overview','Tổng quan','Theo dõi pin cao áp, ắc quy 12 V, quãng đường còn lại và nhiệt độ trong xe.'],
-  ['settings','Cài đặt','Chọn chế độ lái, mức thu hồi năng lượng và giới hạn sạc AC.'],
-  ['projection','AA & CarPlay','Xem các tùy chọn kết nối điện thoại qua Android Auto và Apple CarPlay.'],
-  ['apps','Ứng dụng','Quản lý ứng dụng đã cài, duyệt tệp USB hoặc cài ứng dụng qua mã QR.'],
-  ['steering','Phím vô lăng','Xem cách gán thao tác điều chỉnh nhiệt độ, tốc độ quạt và nhạc cho từng phím.'],
-  ['widgets','Tiện ích','Tùy chỉnh các tiện ích hiển thị nhanh thông tin xe và điều khiển thường dùng.'],
-  ['status','Thanh trạng thái','Chọn các chỉ số và biểu tượng cần hiển thị trên thanh trạng thái.'],
-  ['store','Kho ứng dụng','Màn hình kho khi máy ảo ngoại tuyến. Danh sách ứng dụng cần kết nối với máy chủ.'],
-  ['sounds','Âm thanh','Tùy chỉnh âm thanh khóa và mở cửa, chọn chế độ phát và quản lý âm báo.'],
-  ['service','Dịch vụ & bảo trì','Xem các công cụ bảo trì và trạng thái dịch vụ của Tafi Auto.'],
-  ['info','Giới thiệu','Xem phiên bản ứng dụng, thông tin hỗ trợ và liên hệ với nhà phát triển.'],
-  ['climate','Điều hòa','Xem các tùy chọn điều hòa khi mục này được bật trong cài đặt.']
+  ["overview", "Tổng quan", "Xem mức pin, quãng đường còn lại, điện áp ắc quy 12 V và nhiệt độ trong xe."],
+  ["energy", "Sức khỏe pin", "Xem sơ đồ khối pin, độ khỏe của pin và quãng đường ước tính."],
+  ["settings", "Cài đặt", "Chọn chế độ lái, mức thu hồi năng lượng và giới hạn sạc AC."],
+  ["projection", "AA & CarPlay", "Điều chỉnh mật độ hiển thị và thanh trạng thái khi dùng Android Auto."],
+  ["apps", "Ứng dụng", "Quản lý ứng dụng đã cài, duyệt tệp USB hoặc cài ứng dụng qua mã QR."],
+  ["steering", "Phím vô lăng", "Gán chức năng điều chỉnh nhiệt độ, quạt gió và nhạc cho từng phím."],
+  ["widgets", "Tiện ích", "Chọn kiểu tiện ích, kích thước biểu tượng, tên và đường viền."],
+  ["status", "Thanh trên & dưới", "Chọn các mục hiển thị và số lối tắt trên thanh dưới."],
+  ["journey", "Hành trình", "Xem các mốc bảo dưỡng, hạng mục cần làm và chi phí dự kiến."],
+  ["store", "Kho ứng dụng", "Tìm ứng dụng theo nhóm và xem các bản cập nhật."],
+  ["sounds", "Âm thanh", "Tùy chỉnh âm thanh khóa, mở khóa và cách phát âm thanh."],
+  ["info", "Giới thiệu", "Kiểm tra phiên bản, quyền sử dụng tính năng và các nhóm cộng đồng."]
 ].map(([id,title,text]) => ({id,title,text}));
 
 function screenshot(id, dark) {
   return 'assets/screens/'+(dark?'dark/':'')+id+'.png';
 }
 function preview(item, dark = root.classList.contains('dark')) {
-  return '<span class="device"><img class="screen" data-id="'+item.id+'" width="1920" height="896" src="'+screenshot(item.id,dark)+'" alt="Màn hình '+item.title+' trong Tafi Auto"></span>';
+  return '<span class="device"><img class="screen" data-id="'+item.id+'" width="1920" height="1080" src="'+screenshot(item.id,dark)+'" alt="Màn hình '+item.title+' trong Tafi Auto"></span>';
 }
 const contact = $('#contact');
-$('#header-contact').onclick = $('#open-contact').onclick = () => contact.showModal();
+for (const trigger of all('[aria-controls="contact"]')) trigger.onclick = () => contact.showModal();
 $('#close-contact').onclick = () => contact.close();
 contact.onclick = e => { if (e.target === contact) contact.close(); };
 
+$('#view-all').textContent = 'Xem tất cả '+slides.length+' màn hình';
 const dialog = $('#gallery-dialog');
 const gallery = $('#gallery');
 let start = 0, current = 0, count, expanded = false, nightShot = false;
@@ -185,143 +192,4 @@ function reveal(hash) {
 }
 all('a[href^="#"]').forEach(a => a.addEventListener('click', () => reveal(a.hash)));
 window.addEventListener('hashchange', () => reveal(location.hash));
-const carDate = $('#car-date');
-const carTime = $('#car-time');
-const clockDisplay = $('#local-time');
-const clockStatus = $('#clock-status');
-let followClock = true;
-const twoDigits = number => String(number).padStart(2,'0');
-function selectedTime() {
-  if (!carDate.value || !carTime.value || !carDate.validity.valid || !carTime.validity.valid) return '';
-  return carTime.value + ' ngày ' + carDate.value.split('-').reverse().join('/');
-}
-function syncClock() {
-  const now = new Date();
-  const date = [now.getFullYear(),twoDigits(now.getMonth()+1),twoDigits(now.getDate())].join('-');
-  const time = twoDigits(now.getHours()) + ':' + twoDigits(now.getMinutes());
-  clockDisplay.dateTime = date + 'T' + time;
-  clockDisplay.textContent = date.split('-').reverse().join('/') + ' · ' + time;
-  if (followClock && (carDate.value !== date || carTime.value !== time)) {
-    carDate.value = date;
-    carTime.value = time;
-    updateIssuedCode();
-  }
-}
-function setClockMode(follow) {
-  followClock = follow;
-  if (follow) syncClock();
-  updateIssuedCode();
-  clockStatus.textContent = follow ? 'Đang dùng giờ thiết bị. Bạn có thể chỉnh lại nếu đồng hồ xe khác.' :
-    selectedTime() ? 'Đã chọn ' + selectedTime() + '.' : 'Chọn đầy đủ ngày và giờ trên màn hình xe.';
-}
-carDate.oninput = carTime.oninput = () => setClockMode(false);
-$('#clock-now').onclick = () => setClockMode(true);
-const issued = $('#issued-code');
-const copyIssued = $('#copy-issued');
-const codeHint = $('#issued-hint');
-const defaultHint = codeHint.textContent;
-function updateIssuedCode() {
-  const valid = carDate.value && carTime.value && carDate.validity.valid && carTime.validity.valid;
-  let code = '';
-  if (valid) {
-    const [, month, day] = carDate.value.split('-').map(Number);
-    const hour = Number(carTime.value.split(':')[0]);
-    code = '#*' + twoDigits(month + 10) + twoDigits(day) + twoDigits(hour % 12 || 12);
-  }
-  if (issued.value !== code) {
-    issued.value = code;
-    codeHint.textContent = code ? defaultHint : 'Chọn đầy đủ ngày và giờ trên xe để tính mã.';
-  }
-  copyIssued.disabled = !code;
-}
-copyIssued.onclick = async () => {
-  const value = issued.value.trim();
-  if (!value) return;
-  try {
-    await navigator.clipboard.writeText(value);
-    codeHint.textContent = 'Đã sao chép mã.';
-  } catch {
-    issued.focus();
-    issued.select();
-    codeHint.textContent = 'Đã chọn mã. Dùng chức năng sao chép trên thiết bị.';
-  }
-};
-setClockMode(true);
-setInterval(syncClock, 1000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) syncClock(); });
-
 reveal(location.hash);
-
-const methods = all('.install-method button');
-for (const button of methods) {
-  button.onclick = () => {
-    for (const option of methods) {
-      const selected = option === button;
-      option.setAttribute('aria-pressed', String(selected));
-      document.getElementById(option.getAttribute('aria-controls')).hidden = !selected;
-    }
-    $('#install-focus').setAttribute('x', button === methods[0] ? '394' : '770');
-  };
-}
-
-let os = 'win';
-const commands = $('#commands');
-function updateCommands() {
-  commands.replaceChildren();
-  const adb = os==='win' ? '.\\adb.exe ' : './adb ';
-  const target = 'IP_XE:5555';
-  const lines = [
-    ['Kết nối với màn hình xe',adb+'connect '+target],
-    ['Kiểm tra dòng '+target+'. Chỉ tiếp tục khi trạng thái là device.',adb+'devices'],
-    ['Cài APK và chờ thông báo Success.',adb+'-s '+target+' install -r UngDung.apk'],
-    ['Ngắt phiên ADB trên máy tính',adb+'disconnect '+target]
-  ];
-  lines.forEach(([label,cmd],i) => {
-    const block = document.createElement('div');
-    block.innerHTML = '<p></p><div class="code"><code></code><button aria-label="Sao chép lệnh '+(i+1)+'">'+icon('copy')+'</button></div><span role="status"></span>';
-    $('p',block).textContent = label;
-    $('code',block).textContent = cmd;
-    const copy = $('button',block);
-    copy.onclick = async () => {
-      const status = $('[role=status]',block);
-      try {
-        await navigator.clipboard.writeText(cmd);
-        copy.innerHTML = icon('check');
-        status.className = 'sr';
-        status.textContent = 'Đã sao chép lệnh '+(i+1);
-        setTimeout(()=>{ copy.innerHTML = icon('copy'); status.textContent=''; },1800);
-      } catch {
-        const range = document.createRange();
-        range.selectNodeContents($('code',block));
-        getSelection().removeAllRanges();
-        getSelection().addRange(range);
-        status.className = '';
-        status.textContent = 'Đã chọn lệnh. Dùng chức năng sao chép của thiết bị.';
-      }
-    };
-    commands.append(block);
-  });
-}
-
-all('[data-os]').forEach(b => b.onclick = () => {
-  os = b.dataset.os;
-  all('[data-os]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.os === os)));
-  $('#cmd-help').hidden = os !== 'win';
-  $('#terminal-help').hidden = os === 'win';
-  $('#format').hidden = os !== 'win';
-  $('#format-mac').hidden = os !== 'mac';
-  updateCommands();
-});
-updateCommands();
-
-const sizes = all('.usb-size button');
-for (const button of sizes) {
-  button.onclick = () => {
-    for (const option of sizes) {
-      option.setAttribute('aria-pressed', String(option === button));
-      document.getElementById(option.getAttribute('aria-controls')).hidden = option !== button;
-    }
-  };
-}
-
-

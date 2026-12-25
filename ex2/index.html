@@ -6,9 +6,10 @@
   <meta name="description" content="Khám phá Tafi Auto trên màn hình Geely EX2. Xem giao diện tiếng Việt, chuẩn bị USB, mở ADB và cài ứng dụng từ gói ZIP cài đặt.">
   <title>Tafi Auto cho Geely EX2 – Giao diện và hướng dẫn cài đặt</title>
   <link rel="icon" href="assets/tafi.png">
-  <link rel="stylesheet" href="style.css?v=contact2">
+  <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="screens.css">
-  <script defer src="app.js?v=adb3"></script>
+  <script defer src="app.js"></script>
+  <script defer src="guide.js"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -51,12 +52,11 @@
   </header>
   <main>
     <section id="gioi-thieu" class="hero" aria-label="Giới thiệu">
-      <img src="assets/hero_apps.webp" class="landscape" alt="Hình nền xe và mèo trong mục Ứng dụng của Tafi Auto" fetchpriority="high">
+      <img src="assets/hero_overview.webp" class="landscape" alt="Hình nền xe và mèo trong mục Tổng quan của Tafi Auto" fetchpriority="high">
       <div class="wrap">
         <div class="intro">
-          <span class="version">Giao diện 1.0.64</span>
           <h1>Tafi Auto<br>cho <span>Geely EX2</span></h1>
-          <p>Theo dõi thông số xe, tùy chỉnh phím vô lăng và quản lý ứng dụng ngay trên màn hình trung tâm với giao diện tiếng Việt.</p>
+          <p>Theo dõi sức khỏe pin, xem lịch bảo dưỡng và tùy chỉnh phím vô lăng ngay trên màn hình xe.</p>
           <div class="actions">
             <a class="btn accent usb-download" href="https://github.com/tafiapp/tafiapp.github.io/releases/download/v1.0.67/3C6025_SW0E22H_TafiAuto.zip" download><svg class="icon" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Tải file cài đặt</a>
             <a class="btn secondary" href="#cai-dat"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Hướng dẫn cài đặt</a>
@@ -68,15 +68,22 @@
     </section>
     <section id="giao-dien" class="wrap section" aria-labelledby="gallery-title">
       <div class="heading">
-        <h2 id="gallery-title">Giao diện ứng dụng</h2>
+        <div>
+          <h2 id="gallery-title">Giao diện ứng dụng</h2>
+          <p class="release">Tafi Auto 1.0.89 · EX2</p>
+        </div>
+        <div class="modes" role="group" aria-label="Chế độ hiển thị">
+          <button data-theme="light"><svg class="icon" aria-hidden="true"><use href="#sun"/></svg>Sáng</button>
+          <button data-theme="dark"><svg class="icon" aria-hidden="true"><use href="#moon"/></svg>Tối</button>
+        </div>
         <div class="controls"><button class="round prev" aria-label="Giao diện trước"><svg class="icon" aria-hidden="true"><use href="#left"/></svg></button><button class="round next" aria-label="Giao diện tiếp theo"><svg class="icon" aria-hidden="true"><use href="#right"/></svg></button></div>
       </div>
       <div id="gallery" aria-label="Các màn hình Tafi Auto"></div>
       <div class="gallery-actions">
-        <button id="view-all" aria-expanded="false" aria-controls="gallery">Xem tất cả 12 màn hình</button>
+        <button id="view-all" aria-expanded="false" aria-controls="gallery">Xem tất cả màn hình</button>
       </div>
       <span class="sr" id="progress" role="status"></span>
-      <p class="caption">Ảnh chụp trực tiếp từ bản kiểm thử Tafi Auto trên máy ảo Android. Thông số xe là dữ liệu mẫu của ứng dụng.</p>
+      <p class="caption">Ảnh chụp Tafi Auto 1.0.89 trên giả lập EX2 (IHU629G). Thông số xe chỉ mang tính minh họa.</p>
     </section>
     <dialog id="contact" aria-labelledby="contact-title">
       <div class="contact-body">
@@ -125,7 +132,7 @@
             <div class="step-body"><p>Đỗ xe an toàn và giữ nguồn điện ổn định. Trên màn hình EX2, mở <strong>Cài đặt xe → Xe của tôi</strong>. Đối chiếu mã đầu xe IHU629G và phiên bản phần mềm với thông tin người cấp gói xác nhận.</p>
 <p>Chuẩn bị máy tính và USB trống, ưu tiên 8–32 GB. Nếu dùng USB lớn hơn, xem cách định dạng FAT32 ở <a href="#tao-usb">bước 2</a>.</p>
 <div class="usb-package"><div><strong>Tafi Auto 1.0.67 · 106,31 MiB</strong><br>Gói USB 3C6025_SW0E22H đã có APK bên trong.</div><a class="btn accent usb-download" href="https://github.com/tafiapp/tafiapp.github.io/releases/download/v1.0.67/3C6025_SW0E22H_TafiAuto.zip" download><svg class="icon" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Tải file cài đặt</a></div>
-<p>Ảnh giao diện trên trang chụp từ bản 1.0.64. Một số tính năng có thể khác bản 1.0.67 trong gói tải xuống.</p>
+<p>Ảnh trong mục Giao diện chụp từ bản 1.0.89. Một số tính năng có thể khác bản 1.0.67 trong gói tải xuống.</p>
 <p class="note">Hướng dẫn USB tham khảo cho Flyme Auto E 1.8.0 bản 1111 và 1114. Việc sửa đổi phần mềm có thể ảnh hưởng đến bảo hành. Nếu chưa xác nhận đúng gói cho xe, hãy dừng tại đây.</p>
             <a class="continue" href="#tao-usb">Bước tiếp theo <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a></div>
           </details>
@@ -205,7 +212,7 @@
               <p>Chỉ thực hiện khi xe đã đỗ an toàn ở số P và gói cài đặt đã báo hoàn tất. Nếu màn hình tự khởi động lại, hãy chờ xe khởi động xong và chuyển sang bước 4.</p>
               <figure class="steering-guide">
                 <svg viewBox="1135 96 715 555" role="img" aria-label="Nút lùi bài được khoanh đỏ ở bên trái phím giữa, ngay dưới chú mèo">
-                  <image href="assets/screens/steering.png" width="1920" height="1080"/>
+                  <image href="assets/guide/steering.png" width="1920" height="1080"/>
                   <path d="M1388 505h25" stroke="#d42134" stroke-width="5"/>
                   <circle cx="1449" cy="505" r="36" fill="none" stroke="white" stroke-width="11"/>
                   <circle cx="1449" cy="505" r="36" fill="none" stroke="#d42134" stroke-width="7"/>
@@ -269,8 +276,8 @@
                 <button aria-pressed="true" aria-controls="install-usb">Cài từ USB</button>
                 <button aria-pressed="false" aria-controls="install-qr">Cài qua QR</button>
               </div>
-              <svg class="app-guide" viewBox="377 94 785 184" role="img" aria-label="Hai nút Cài từ USB và Cài qua QR ở hàng trên cùng trong mục Ứng dụng">
-                <image href="assets/screens/apps.png" width="1920" height="1080"/>
+              <svg class="app-guide" viewBox="377 94 785 184" role="img" aria-label="Hai nút Cài từ USB và Cài qua QR ở hàng trên cùng trong mục Tổng quan">
+                <image href="assets/guide/apps.png" width="1920" height="1080"/>
                 <rect id="install-focus" x="394" y="101" width="370" height="80" rx="14" stroke="#105de8" stroke-width="4" fill="none"/>
               </svg>
               <ol id="install-usb">
@@ -333,7 +340,3 @@
   <footer><div class="wrap"><a href="#gioi-thieu" class="brand"><img src="assets/tafi.png" width="42" height="42" alt="">Tafi Auto</a><span>Ứng dụng độc lập dành cho Geely EX2</span><a href="#gioi-thieu" class="round" aria-label="Về đầu trang"><svg class="icon" aria-hidden="true"><use href="#up"/></svg></a></div></footer>
 </body>
 </html>
-
-
-
-

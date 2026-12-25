@@ -120,7 +120,7 @@
           <h2>Hướng dẫn cài đặt</h2>
           <p>Kiểm tra phiên bản màn hình Coolray 2026 và chọn gói cài đặt phù hợp.</p>
           <a class="source" href="#nhan-goi">Gói cài đặt Coolray 2026 →</a>
-          <a class="source" href="#kiem-tra">Kiểm tra bước 4/4 và phiên bản →</a>
+          <a class="source" href="#kiem-tra">Kiểm tra ADB và phiên bản →</a>
           <a class="source" href="#xem-ip">Xem IP Wi-Fi trên xe →</a>
           <a class="source" href="#cai-app">Cài thêm APK và XAPK <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a>
           <button class="source" aria-haspopup="dialog" aria-controls="contact">Liên hệ hỗ trợ <svg class="icon" aria-hidden="true"><use href="#right"/></svg></button>
@@ -148,20 +148,24 @@
             </div>
           </details>
           <details id="kiem-tra">
-            <summary><span>3</span>Kiểm tra bước 4/4 và phiên bản Tafi Auto<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+            <summary><span>3</span>Kiểm tra ADB và phiên bản Tafi Auto<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
             <div class="step-body">
               <h3>Màn hình Android Recovery</h3>
-              <p>Dòng <strong>4/4</strong> cho biết đã chép tệp. Android còn phải xác nhận cài đặt sau khi khởi động lại. Chỉ thấy <strong>Status 7</strong> chưa đủ để kết luận cài đặt thành công.</p>
-              <p><strong>Ảnh minh họa hiển thị IHU629G.</strong> Coolray 2026 dùng đầu IHU689G. Hãy kiểm tra đúng mã xe và làm theo hướng dẫn đi kèm gói Coolray.</p>
-              <a class="guide-shot" href="assets/guide/caicoolray.png" target="_blank" rel="noopener" aria-label="Mở ảnh Android Recovery đầy đủ">
-                <svg viewBox="-24 0 1944 1080" style="background:black" role="img" aria-label="Vị trí dòng 4/4 ở cuối màn hình Android Recovery">
-                  <image href="assets/guide/caicoolray.png" width="1920" height="1080"/>
-                  <rect x="-13" y="939" width="850" height="58" rx="14" stroke="#ff2525" stroke-width="3" vector-effect="non-scaling-stroke" fill="none"/>
+              <p>Ở bước <strong>4/4</strong>, tìm dòng <strong>Da bat ADB TCP 5555.</strong> Bên dưới là hai dòng báo hoàn tất cài đặt và có thể khởi động lại màn hình. Chỉ thấy <strong>Status 7</strong> chưa đủ để xác nhận thành công.</p>
+              <p>Trong ảnh, tiêu đề Recovery ghi IHU629G, còn phần cài đặt ghi <strong>Geely Coolray 2026 (IHU689G)</strong>. Hãy đối chiếu mã đầu xe với gói cài đặt trước khi dùng.</p>
+              <a class="guide-shot" href="assets/guide/recovery-coolray.html" target="_blank" rel="noopener" aria-label="Mở ảnh Android Recovery đầy đủ">
+                <svg viewBox="-24 0 1944 1080" style="background:black" role="img" aria-label="Đã bật ADB TCP 5555 và hoàn tất cài đặt trên ảnh minh họa Coolray">
+                  <image href="assets/guide/caicoolray.png?v=adb" width="1920" height="1080"/>
+                  <rect x="-12" y="833" width="306" height="51" rx="11" fill="none" stroke="#ff2525" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+                  <rect x="22" y="899" width="640" height="52" rx="11" fill="none" stroke="#ff2525" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
                 </svg>
-                <svg viewBox="-15 942 850 55" role="img" aria-label="Phóng to dòng 4/4 và intentional_no_wipe">
-                  <rect x="-15" y="942" width="850" height="55" fill="black"/>
-                  <image href="assets/guide/caicoolray.png" width="1920" height="1080"/>
-                  <rect x="-9" y="945" width="836" height="48" rx="8" stroke="#ff2525" stroke-width="2" vector-effect="non-scaling-stroke" fill="none"/>
+                <svg viewBox="-20 833 356 55" style="background:black" role="img" aria-label="Bước 4/4 và dòng Đã bật ADB TCP 5555">
+                  <image href="assets/guide/caicoolray.png?v=adb" width="1920" height="1080"/>
+                  <rect x="-10" y="836" width="299" height="48" rx="11" fill="none" stroke="#ff2525" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+                </svg>
+                <svg viewBox="14 894 656 62" style="background:black" role="img" aria-label="Đã hoàn tất cài đặt và có thể khởi động lại màn hình">
+                  <image href="assets/guide/caicoolray.png?v=adb" width="1920" height="1080"/>
+                  <rect x="24" y="899" width="634" height="52" rx="11" fill="none" stroke="#ff2525" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
                 </svg>
               </a>
               <h3>Sau khi màn hình khởi động lại</h3>

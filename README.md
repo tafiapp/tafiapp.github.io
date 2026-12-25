@@ -4,7 +4,7 @@ Hai website độc lập, mỗi thư mục chứa đầy đủ trang chủ, mã 
 
 | Website | Giả lập | Bản chụp | Cài đặt |
 | --- | --- | --- | --- |
-| [EX2](ex2/index.html) | IHU629G | 1.0.89 | Gói USB 1.0.67 trên GitHub Releases |
+| [EX2](ex2/index.html) | IHU629G | 1.0.89 | Gói USB CAI-XE-EX2.zip 1.0.90 trên GitHub Releases |
 | [Coolray 2026](coolray-2026/index.html) | IHU689G | 1.0.13 | Gói cài đặt sẽ bổ sung sau |
 
 Nếu đăng cả kho lên GitHub Pages, trang chủ vẫn mở EX2. Hai trang có đường dẫn riêng là `/ex2/` và `/coolray-2026/`.

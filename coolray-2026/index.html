@@ -120,7 +120,7 @@
           <h2>Hướng dẫn cài đặt</h2>
           <p>Kiểm tra phiên bản màn hình Coolray 2026 và chọn gói cài đặt phù hợp.</p>
           <a class="source" href="#nhan-goi">Gói cài đặt Coolray 2026 →</a>
-          <a class="source" href="#kiem-tra">Kiểm tra ADB và phiên bản →</a>
+          <a class="source" href="#kiem-tra">Cài qua USB và kiểm tra ADB →</a>
           <a class="source" href="#xem-ip">Xem IP Wi-Fi trên xe →</a>
           <a class="source" href="#cai-app">Cài thêm APK và XAPK <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a>
           <button class="source" aria-haspopup="dialog" aria-controls="contact">Liên hệ hỗ trợ <svg class="icon" aria-hidden="true"><use href="#right"/></svg></button>
@@ -144,27 +144,55 @@
               <p><strong>Gói cài đặt Coolray 2026 chưa có trên trang.</strong> Khi có bản tải xuống, hướng dẫn cài đặt tương ứng sẽ xuất hiện tại đây.</p>
               <p>Để kiểm tra xe có tương thích hay không, gửi cho THT đời xe, mã đầu xe và phiên bản phần mềm đã ghi ở bước 1.</p>
               <button class="btn accent" id="guide-contact" aria-controls="contact" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#headset"/></svg>Hỗ trợ cài đặt</button>
-              <a class="continue" href="#kiem-tra">Đã cài Tafi Auto trên xe <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a>
+              <a class="continue" href="#kiem-tra">Xem hướng dẫn bằng ảnh <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a>
             </div>
           </details>
           <details id="kiem-tra">
-            <summary><span>3</span>Kiểm tra ADB và phiên bản Tafi Auto<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+            <summary><span>3</span>Cài qua USB và kiểm tra Tafi Auto<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
             <div class="step-body">
-              <h3>Màn hình Android Recovery</h3>
-              <p>Ở bước <strong>4/4</strong>, tìm dòng <strong>Da bat ADB TCP 5555.</strong> Bên dưới là hai dòng báo hoàn tất cài đặt và có thể khởi động lại màn hình. Chỉ thấy <strong>Status 7</strong> chưa đủ để xác nhận thành công.</p>
-              <p>Trong ảnh, tiêu đề Recovery ghi IHU629G, còn phần cài đặt ghi <strong>Geely Coolray 2026 (IHU689G)</strong>. Hãy đối chiếu mã đầu xe với gói cài đặt trước khi dùng.</p>
+              <p>Chỉ thực hiện khi xe đã đỗ và bạn có gói cài đặt đã xác nhận phù hợp với Coolray 2026 (IHU689G). Nếu chưa có gói hoặc mã dành cho xe, hãy <a href="#nhan-goi">liên hệ hỗ trợ</a>.</p>
+              <ol class="usb-walkthrough">
+                <li><h3>Nhập mã trên màn hình xe</h3>
+                  <p>Ngắt kết nối Bluetooth với điện thoại. Mở ứng dụng <strong>Phone</strong> trên xe và nhập mã dành cho Coolray bằng bàn phím bên trái.</p>
+                  <a class="guide-shot usb-photo" href="assets/guide/dien-thoai-trong-en.png" target="_blank" rel="noopener" aria-label="Xem ảnh lớn · Bàn phím số trên màn hình Điện thoại của Coolray 2026">
+                    <svg viewBox="0 0 1920 1080" role="img" aria-label="Bàn phím số trên màn hình Điện thoại của Coolray 2026"><image href="assets/guide/dien-thoai-trong-en.png" width="1920" height="1080"/></svg>
+                  </a>
+                </li>
+                <li><h3>Cắm USB và chọn nút chữ U</h3>
+                  <p>Trong menu kỹ thuật, cắm USB đã chuẩn bị vào cổng dữ liệu. Khi thấy <strong>Inserted USB Device</strong> (đã kết nối USB), bấm <strong>U盘升级</strong> ở hàng thứ tư, ngoài cùng bên phải. Nút này nằm ngay bên phải MCU升级.</p>
+                  <a class="guide-shot usb-photo" href="assets/guide/usb-inserted-en.html" target="_blank" rel="noopener" aria-label="Xem ảnh lớn · Thông báo đã kết nối USB và nút U盘升级 khoanh đỏ">
+                    <svg viewBox="0 0 1920 1080" role="img" aria-label="Thông báo đã kết nối USB và nút U盘升级 khoanh đỏ"><image href="assets/guide/usb-inserted-en.png" width="1920" height="1080"/><rect x="1536" y="298" width="370" height="65" rx="14" fill="none" stroke="#ff3030" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+                    <svg class="usb-detail" viewBox="796 104 328 96" aria-hidden="true"><image href="assets/guide/usb-inserted-en.png" width="1920" height="1080"/></svg><svg class="usb-detail" viewBox="1527 297 390 68" aria-hidden="true"><image href="assets/guide/usb-inserted-en.png" width="1920" height="1080"/></svg>
+                  </a>
+                </li>
+                <li><h3>Chờ màn hình chuyển sang Recovery</h3>
+                  <p>Sau khi bấm chữ U, xe có thể hiện <strong>USB Device Unplugged</strong> (USB đã ngắt kết nối). Đây là thông báo trạng thái. <strong>Giữ nguyên USB</strong> và duy trì nguồn điện trong lúc xe cập nhật.</p>
+                  <a class="guide-shot usb-photo" href="assets/guide/usb-unplugged-en.png" target="_blank" rel="noopener" aria-label="Xem ảnh lớn · Thông báo USB Device Unplugged trên Coolray">
+                    <svg viewBox="0 0 1920 1080" role="img" aria-label="Thông báo USB Device Unplugged trên Coolray"><image href="assets/guide/usb-unplugged-en.png" width="1920" height="1080"/></svg>
+                    <svg class="usb-detail" viewBox="780 104 359 96" aria-hidden="true"><image href="assets/guide/usb-unplugged-en.png" width="1920" height="1080"/></svg>
+                  </a>
+                </li>
+              </ol>
+              <h3>Đối chiếu dòng 4/4 trên Android Recovery</h3>
+              <p>Hai ảnh dưới minh họa hai kết quả khác nhau. Tiêu đề Recovery trong ảnh ghi IHU629G, còn gói Coolray 2026 dành cho IHU689G. Nếu mã đầu xe không khớp với gói, hãy dừng và liên hệ hỗ trợ.</p>
+              <p><strong>Trường hợp 1 · Đã chép tệp.</strong> Dòng “Da chep tep” cho biết Android sẽ xác nhận cài đặt sau khi khởi động lại. Ảnh này chưa xác nhận đã bật ADB.</p>
+                  <a class="guide-shot usb-photo" href="assets/guide/recovery-cai-moi-1.0.13.html" target="_blank" rel="noopener" aria-label="Xem ảnh lớn · Bước 4/4 đã chép tệp, chờ Android xác nhận">
+                    <svg viewBox="-24 0 1944 1080" role="img" aria-label="Bước 4/4 đã chép tệp, chờ Android xác nhận"><image href="assets/guide/recovery-cai-moi-1.0.13.png" width="1920" height="1080"/><rect x="-12" y="941" width="850" height="34" rx="14" fill="none" stroke="#ff3030" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+                    <svg class="usb-detail" viewBox="0 947 396 22" aria-hidden="true"><image href="assets/guide/recovery-cai-moi-1.0.13.png" width="1920" height="1080"/></svg><svg class="usb-detail" viewBox="396 947 428 22" aria-hidden="true"><image href="assets/guide/recovery-cai-moi-1.0.13.png" width="1920" height="1080"/></svg>
+                  </a>
+              <p><strong>Trường hợp 2 · Đã bật ADB.</strong> Tìm dòng <strong>Da bat ADB TCP 5555.</strong> và hai dòng báo hoàn tất cài đặt, có thể khởi động lại màn hình. Riêng thông báo <strong>Status 7</strong> chưa đủ để kết luận cài đặt thành công.</p>
               <a class="guide-shot" href="assets/guide/recovery-coolray.html" target="_blank" rel="noopener" aria-label="Mở ảnh Android Recovery đầy đủ">
                 <svg viewBox="-24 0 1944 1080" style="background:black" role="img" aria-label="Đã bật ADB TCP 5555 và hoàn tất cài đặt trên ảnh minh họa Coolray">
-                  <image href="assets/guide/caicoolray.png?v=adb" width="1920" height="1080"/>
+                  <image href="assets/guide/caicoolray.png?v=usb13" width="1920" height="1080"/>
                   <rect x="-12" y="833" width="306" height="51" rx="11" fill="none" stroke="#ff2525" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
                   <rect x="22" y="899" width="640" height="52" rx="11" fill="none" stroke="#ff2525" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
                 </svg>
                 <svg viewBox="-20 833 356 55" style="background:black" role="img" aria-label="Bước 4/4 và dòng Đã bật ADB TCP 5555">
-                  <image href="assets/guide/caicoolray.png?v=adb" width="1920" height="1080"/>
+                  <image href="assets/guide/caicoolray.png?v=usb13" width="1920" height="1080"/>
                   <rect x="-10" y="836" width="299" height="48" rx="11" fill="none" stroke="#ff2525" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
                 </svg>
                 <svg viewBox="14 894 656 62" style="background:black" role="img" aria-label="Đã hoàn tất cài đặt và có thể khởi động lại màn hình">
-                  <image href="assets/guide/caicoolray.png?v=adb" width="1920" height="1080"/>
+                  <image href="assets/guide/caicoolray.png?v=usb13" width="1920" height="1080"/>
                   <rect x="24" y="899" width="634" height="52" rx="11" fill="none" stroke="#ff2525" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
                 </svg>
               </a>

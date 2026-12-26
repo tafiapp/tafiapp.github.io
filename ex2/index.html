@@ -6,7 +6,7 @@
   <meta name="description" content="Khám phá Tafi Auto trên màn hình Geely EX2. Xem giao diện tiếng Việt, chuẩn bị USB, mở ADB và cài ứng dụng từ gói ZIP cài đặt.">
   <title>Tafi Auto cho Geely EX2 – Giao diện và hướng dẫn cài đặt</title>
   <link rel="icon" href="assets/tafi.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=video1">
   <link rel="stylesheet" href="screens.css">
   <script defer src="app.js"></script>
   <script defer src="guide.js"></script>
@@ -63,6 +63,7 @@
             <button class="btn secondary" id="watch"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Xem giao diện</button>
             <button class="btn secondary" id="open-contact" aria-haspopup="dialog" aria-controls="contact"><svg class="icon" aria-hidden="true"><use href="#headset"/></svg>Hỗ trợ cài đặt</button>
           </div>
+          <a class="source video-link" href="#video"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Xem video cài đặt · 1 phút</a>
         </div>
       </div>
     </section>
@@ -120,6 +121,14 @@
         <div>
           <h2>Hướng dẫn cài đặt</h2>
           <p>Mở ADB bằng USB và cài Tafi Auto từ gói ZIP tương thích.</p>
+          <figure id="video" class="install-video">
+            <figcaption id="video-title">Cài Tafi Auto qua USB <span>1 phút</span></figcaption>
+            <video controls playsinline preload="none" width="1080" height="1920" poster="assets/video/ex2-usb.jpg" aria-labelledby="video-title">
+              <source src="assets/video/ex2-usb.mp4" type="video/mp4">
+              <track kind="captions" src="assets/video/ex2-usb.vtt" srclang="vi" label="Tiếng Việt">
+              <a href="assets/video/ex2-usb.mp4">Mở video hướng dẫn cài đặt EX2</a>
+            </video>
+          </figure>
           <a class="source" href="#ma-menu">Mã menu ẩn →</a>
           <a class="source" href="#xem-ip">Xem IP Wi-Fi trên xe →</a>
           <a class="source" href="#khoi-dong-lai">Khởi động lại màn hình <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a>

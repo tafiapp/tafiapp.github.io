@@ -179,9 +179,12 @@
           <details id="mo-adb" >
             <summary><span>3</span>Mở ADB bằng USB trên EX2<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
             <div class="step-body"><p>Đỗ xe an toàn, giữ nguồn điện ổn định và dùng USB đã chuẩn bị ở <a href="#tao-usb">bước 2</a>. USB chứa gói kích hoạt ADB, sau đó máy tính kết nối với xe qua Wi-Fi riêng.</p>
-<ol>
-<li>Cắm USB vào cổng dữ liệu của xe. Chờ màn hình báo đã nhận USB.</li>
-<li>Ngắt Bluetooth với điện thoại. Mở <strong>Ứng dụng → Điện thoại</strong> trên xe. Chỉ sử dụng mã hợp lệ dành cho xe của bạn.
+<ol class="usb-walkthrough">
+<li><h3>Nhập mã trên màn hình xe</h3>
+  <p>Ngắt kết nối Bluetooth với điện thoại. Trên xe, mở <strong>Ứng dụng → Điện thoại</strong>. Nhập mã hiển thị trên trang này bằng bàn phím số bên trái như trong ảnh.</p>
+  <a class="guide-shot usb-photo" href="assets/guide/dt.png" target="_blank" rel="noopener" aria-label="Xem ảnh lớn · Bàn phím số trong ứng dụng Điện thoại trên EX2">
+    <svg viewBox="0 0 1514 851" role="img" aria-label="Bàn phím số trong ứng dụng Điện thoại trên EX2"><image href="assets/guide/dt.png" width="1514" height="851"/></svg>
+  </a>
   <div class="support" id="ma-menu">
     <h3>Mã menu ẩn</h3>
     <p><strong>Công thức</strong> <code>#*</code> + (tháng + 10) + ngày + giờ theo định dạng 12 giờ. Mỗi phần số có hai chữ số. Phút không tính. Mã có hiệu lực từ đầu giờ đến khi sang giờ tiếp theo.</p>
@@ -204,8 +207,28 @@
     <small id="issued-hint" role="status">Mã tự cập nhật theo ngày và giờ đã chọn ở trên.</small>
   </div>
 </li>
-<li>Chọn <strong>U盘升级</strong> (cập nhật qua USB) khi đã đối chiếu đúng gói. Nếu tên mục hoặc màn hình khác hướng dẫn, dừng lại để xác minh.</li>
-<li>Chờ xe kiểm tra gói và hoàn tất cập nhật. Giữ nguyên USB và nguồn điện trong suốt quá trình.</li>
+<li><h3>Tìm nút chữ U trong menu kỹ thuật</h3>
+  <p>Tìm nút <strong>U盘升级</strong> ở hàng thứ tư, ngoài cùng bên phải, ngay cạnh <strong>MCU升级</strong>. Chờ xe nhận USB rồi mới bấm nút khoanh đỏ.</p>
+  <a class="guide-shot usb-photo" href="assets/guide/chu-u.html" target="_blank" rel="noopener" aria-label="Xem ảnh lớn · Nút U盘升级 được khoanh đỏ ở hàng thứ tư bên phải">
+    <svg viewBox="0 0 1510 848" role="img" aria-label="Nút U盘升级 được khoanh đỏ ở hàng thứ tư bên phải"><image href="assets/guide/chu-u.png" width="1510" height="848"/><rect x="1209" y="233" width="291" height="53" rx="18" fill="none" stroke="#ff3030" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+    <svg class="usb-detail" viewBox="1198 229 312 60" aria-hidden="true"><image href="assets/guide/chu-u.png" width="1510" height="848"/></svg>
+  </a>
+</li>
+<li><h3>Cắm USB rồi bấm U盘升级</h3>
+  <p>Cắm USB đã chuẩn bị vào cổng dữ liệu của xe. Khi thấy <strong>“Thiết bị USB đã kết nối”</strong>, kiểm tra lại đúng gói EX2 rồi bấm <strong>U盘升级</strong> để bắt đầu cài đặt.</p>
+  <a class="guide-shot usb-photo" href="assets/guide/usb-connected.html" target="_blank" rel="noopener" aria-label="Xem ảnh lớn · Thông báo Thiết bị USB đã kết nối và nút U盘升级">
+    <svg viewBox="0 0 1920 1080" role="img" aria-label="Thông báo Thiết bị USB đã kết nối và nút U盘升级"><image href="assets/guide/usb-connected.png" width="1920" height="1080"/><rect x="1536" y="298" width="370" height="65" rx="18" fill="none" stroke="#ff3030" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+    <svg class="usb-detail" viewBox="783 104 353 96" aria-hidden="true"><image href="assets/guide/usb-connected.png" width="1920" height="1080"/></svg>
+  </a>
+</li>
+<li><h3>Chờ xe kiểm tra gói cài đặt</h3>
+  <p>Sau khi bấm chữ U, màn hình có thể báo <strong>“Thiết bị USB đã được rút ra”</strong> như ảnh dưới. <strong>Giữ nguyên USB</strong> và duy trì nguồn điện trong lúc xe cập nhật.</p>
+  <a class="guide-shot usb-photo" href="assets/guide/usb-removed.png" target="_blank" rel="noopener" aria-label="Xem ảnh lớn · Thông báo Thiết bị USB đã được rút ra sau khi bấm chữ U">
+    <svg viewBox="0 0 1920 1080" role="img" aria-label="Thông báo Thiết bị USB đã được rút ra sau khi bấm chữ U"><image href="assets/guide/usb-removed.png" width="1920" height="1080"/></svg>
+    <svg class="usb-detail" viewBox="756 104 408 96" aria-hidden="true"><image href="assets/guide/usb-removed.png" width="1920" height="1080"/></svg>
+  </a>
+  <p>Chờ màn hình Android Recovery hiện kết quả. Nếu xe không chuyển sang bước tiếp theo hoặc báo lỗi khác, hãy chụp lại màn hình và liên hệ hỗ trợ.</p>
+</li>
 </ol>
               <div id="khoi-dong-lai" tabindex="-1">
                 <p>Khi màn hình <strong>Android Recovery</strong> hiện như ảnh dưới, hãy kiểm tra hai dòng gần cuối màn hình trước khi khởi động lại.</p>

@@ -321,3 +321,12 @@ footer span {font-size:14px;color:var(--muted)}
   .tools #header-contact {width:44px;height:44px;padding:0}
   #header-contact span {display:none}
 }
+
+.usb-walkthrough {padding-left:1.25em}
+.usb-walkthrough li::marker {color:var(--blue);font-weight:700}
+.usb-walkthrough li+li {margin-top:26px}
+.usb-photo {background:#000}
+.usb-photo .usb-detail {max-width:360px;margin:0 auto;padding:6px 10px 10px}
+@media(max-width:630px) {
+  .usb-walkthrough .usb-photo,.usb-walkthrough .support {margin-left:-1.25em}
+}

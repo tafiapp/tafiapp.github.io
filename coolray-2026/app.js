@@ -179,6 +179,12 @@ highlight();
 // Direct links always reveal the relevant instruction.
 function reveal(hash) {
   const step = document.getElementById(hash.slice(1));
+  if (step?.id === 'khoi-dong-lai') {
+    step.closest('details').open = true;
+    step.focus({preventScroll:true});
+    step.scrollIntoView({block:'start'});
+    return;
+  }
   if (!step?.matches('.steps details')) return;
   step.open = true;
   $('summary',step).focus({preventScroll:true});

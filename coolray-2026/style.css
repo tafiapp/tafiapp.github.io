@@ -347,3 +347,7 @@ footer span {font-size:14px;color:var(--muted)}
 .group-links span {display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600}
 .group-links .icon {width:1em;height:1em}
 @media(max-width:359px){.group-links {grid-template-columns:1fr;max-width:218px}}
+
+.actions .apk-download {grid-column:1 / -1}
+.usb-package .apk-download {color:white}
+@media(max-width:630px){.usb-package .apk-download {width:100%}}

@@ -6,7 +6,7 @@
   <meta name="description" content="Khám phá Tafi Auto trên màn hình Geely EX2. Xem giao diện tiếng Việt, chuẩn bị USB, mở ADB và cài ứng dụng từ gói ZIP cài đặt.">
   <title>Tafi Auto cho Geely EX2 – Giao diện và hướng dẫn cài đặt</title>
   <link rel="icon" href="assets/tafi.png">
-  <link rel="stylesheet" href="style.css?v=groupsqr1">
+  <link rel="stylesheet" href="style.css?v=apk100">
   <link rel="stylesheet" href="screens.css">
   <script defer src="app.js"></script>
   <script defer src="guide.js"></script>
@@ -58,7 +58,8 @@
           <h1>Tafi Auto<br>cho <span>Geely EX2</span></h1>
           <p>Theo dõi sức khỏe pin, xem lịch bảo dưỡng và tùy chỉnh phím vô lăng ngay trên màn hình xe.</p>
           <div class="actions">
-            <a class="btn accent usb-download" href="https://github.com/tafiapp/tafiapp.github.io/releases/download/v1.0.90/CAI-XE-EX2.zip" download><svg class="icon" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Tải file cài đặt</a>
+            <a class="btn accent apk-download" href="https://github.com/tafiapp/tafiapp.github.io/releases/download/ex2-apk-v1.0.100/TafiAuto-1.0.100.apk" download><svg class="icon" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Tải APK 1.0.100 · Xe đã mở khóa</a>
+            <a class="btn accent usb-download" href="https://github.com/tafiapp/tafiapp.github.io/releases/download/v1.0.90/CAI-XE-EX2.zip" download><svg class="icon" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Tải gói USB</a>
             <a class="btn secondary" href="#cai-dat"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Hướng dẫn cài đặt</a>
             <button class="btn secondary" id="watch"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Xem giao diện</button>
             <button class="btn secondary" id="open-contact" aria-haspopup="dialog" aria-controls="contact"><svg class="icon" aria-hidden="true"><use href="#headset"/></svg>Hỗ trợ cài đặt</button>
@@ -154,9 +155,13 @@
           <details id="chuan-bi" open>
             <summary><span>1</span>Kiểm tra đầu xe và gói cài đặt<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
             <div class="step-body"><p>Đỗ xe an toàn và giữ nguồn điện ổn định. Trên màn hình EX2, mở <strong>Cài đặt xe → Xe của tôi</strong>. Đối chiếu mã đầu xe IHU629G và phiên bản phần mềm với thông tin người cấp gói xác nhận.</p>
-<p>Chuẩn bị máy tính và USB trống, ưu tiên 8–32 GB. Nếu dùng USB lớn hơn, xem cách định dạng FAT32 ở <a href="#tao-usb">bước 2</a>.</p>
-<div class="usb-package"><div><strong>Tafi Auto 1.0.90 · 107,08 MiB</strong><br>CAI-XE-EX2.zip đã có APK bên trong.</div><a class="btn accent usb-download" href="https://github.com/tafiapp/tafiapp.github.io/releases/download/v1.0.90/CAI-XE-EX2.zip" download><svg class="icon" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Tải file cài đặt</a></div>
-<p>Ảnh trong mục Giao diện chụp từ bản 1.0.89. Một số tính năng có thể khác bản 1.0.90 trong gói tải xuống.</p>
+<div class="usb-package" id="tai-apk">
+  <div><strong>Xe đã mở khóa · Tafi Auto EX2 1.0.100</strong><br>APK · 71,20 MiB · Nếu xe đã cho phép cài APK, bạn có thể bỏ qua gói USB và xem <a href="#kiem-tra">bước 5</a>.</div>
+  <a class="btn accent apk-download" href="https://github.com/tafiapp/tafiapp.github.io/releases/download/ex2-apk-v1.0.100/TafiAuto-1.0.100.apk" download><svg class="icon" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Tải APK</a>
+</div>
+<p>Để cài bằng gói USB, chuẩn bị máy tính và USB trống, ưu tiên 8–32 GB. Nếu dùng USB lớn hơn, xem cách định dạng FAT32 ở <a href="#tao-usb">bước 2</a>.</p>
+<div class="usb-package"><div><strong>Tafi Auto 1.0.90 · 107,08 MiB</strong><br>CAI-XE-EX2.zip đã có APK bên trong.</div><a class="btn accent usb-download" href="https://github.com/tafiapp/tafiapp.github.io/releases/download/v1.0.90/CAI-XE-EX2.zip" download><svg class="icon" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Tải gói USB</a></div>
+<p>Ảnh trong mục Giao diện chụp từ bản 1.0.89. Giao diện có thể khác trên bản USB 1.0.90 và bản APK 1.0.100.</p>
 <p class="note">Hướng dẫn USB tham khảo cho Flyme Auto E 1.8.0 bản 1111 và 1114. Việc sửa đổi phần mềm có thể ảnh hưởng đến bảo hành. Nếu chưa xác nhận đúng gói cho xe, hãy dừng tại đây.</p>
             <a class="continue" href="#tao-usb">Bước tiếp theo <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a></div>
           </details>
@@ -396,7 +401,7 @@
     <section id="hoi-dap" class="wrap section columns">
       <h2>Câu hỏi thường gặp</h2>
       <div class="answers">
-        <details><summary>Tôi có thể tải gói cài đặt ở đâu?<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p>Chọn <a href="#chuan-bi">Bước 1</a> để kiểm tra phiên bản đầu xe rồi tải gói USB Tafi Auto 1.0.90. Gói đã chứa APK.</p></details>
+        <details><summary>Tôi có thể tải gói cài đặt ở đâu?<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p>Nếu xe đã mở khóa và cho phép cài APK, chọn <a href="#chuan-bi">Tải APK</a> ở bước 1. Nếu cần cài bằng USB, chọn <strong>Tải gói USB</strong>. Gói USB đã chứa Tafi Auto 1.0.90.</p></details>
         <details><summary>Tôi có thể cài Tafi Auto trên điện thoại không?<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p>Tafi Auto được thiết kế cho màn hình trung tâm Geely EX2 dùng đầu IHU629G, Android 9. Bạn có thể dùng điện thoại để đọc hướng dẫn, nhưng ứng dụng chỉ chạy trên đầu xe tương thích.</p></details>
         <details><summary>Vì sao xe không nhận USB?<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p>Kiểm tra cổng truyền dữ liệu, định dạng FAT32 và vị trí thư mục. Nếu mở USB thấy hai lớp thư mục cùng tên, hãy đưa thư mục chứa OS ra ngoài cùng. Không đổi tên thư mục để ép xe nhận gói khác phiên bản.</p></details>
         <details><summary>ADB báo offline hoặc unauthorized thì xử lý thế nào?<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p>Hãy chờ đầu xe khởi động xong. Kiểm tra lại địa chỉ IP và mạng Wi-Fi riêng của hai thiết bị. Với unauthorized, chỉ xác nhận khi màn hình xe hỏi quyền cho đúng máy tính của bạn. Nếu vẫn lỗi, dừng lại và liên hệ người cấp gói.</p></details>

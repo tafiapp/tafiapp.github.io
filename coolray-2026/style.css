@@ -351,3 +351,12 @@ footer span {font-size:14px;color:var(--muted)}
 .actions .apk-download {grid-column:1 / -1}
 .usb-package .apk-download {color:white}
 @media(max-width:630px){.usb-package .apk-download {width:100%}}
+
+#cai-dat .columns>div:first-child {position:static;min-width:0}
+.install-video {margin:22px 0;width:min(100%,340px,39svh)}
+.install-video figcaption {display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600;margin-bottom:10px}
+.install-video figcaption span {font-size:13px;color:var(--muted)}
+.install-video video {display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:16px;background:#0c1828;box-shadow:0 8px 24px #0619361a}
+@media(max-width:900px){.install-video {margin-inline:auto}}
+@media(max-width:760px){.video-link {margin:10px auto 0}}
+#nhan-goi .step-body {overflow-wrap:anywhere}

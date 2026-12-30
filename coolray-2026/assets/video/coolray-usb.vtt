@@ -1,0 +1,62 @@
+WEBVTT
+
+00:00.000 --> 00:03.667
+Cài Tafi Auto cho Coolray 2026
+bằng USB.
+
+00:03.667 --> 00:07.400
+Đỗ xe, giữ nguồn ổn định.
+Kiểm tra mã đầu xe
+và phiên bản phần mềm.
+
+00:07.400 --> 00:10.533
+Cần gói và mã riêng cho Coolray.
+Không khớp thì dừng.
+
+00:10.533 --> 00:14.267
+Sao lưu dữ liệu trước khi
+định dạng USB sang FAT32.
+
+00:14.267 --> 00:18.633
+Giải nén một lần. Chép nguyên
+thư mục này vào gốc USB,
+giữ nguyên tệp bên trong.
+
+00:18.633 --> 00:22.433
+Ngắt Bluetooth với điện thoại.
+Mở Phone, nhập mã Coolray bên trái.
+
+00:22.433 --> 00:26.233
+Vào menu kỹ thuật, cắm USB
+vào cổng dữ liệu. Chờ xe nhận.
+
+00:26.233 --> 00:29.033
+Bấm nút chữ U, hàng thứ tư
+ngoài cùng bên phải.
+
+00:29.033 --> 00:32.967
+Dù xe báo đã ngắt kết nối,
+vẫn giữ nguyên USB và nguồn điện.
+
+00:32.967 --> 00:37.100
+Ở bước 4/4, đã chép tệp nghĩa là
+còn chờ xác nhận sau khởi động.
+
+00:37.100 --> 00:42.733
+Nếu gói có bật ADB, kiểm tra
+cả hai dòng hoàn tất.
+Chỉ thấy Status 7 là chưa đủ.
+
+00:42.733 --> 00:46.133
+Chỉ khởi động lại khi màn hình
+cho phép. Không chọn xóa dữ liệu.
+
+00:46.133 --> 00:50.700
+Nhấn giữ con lăn giữa hai mũi tên
+bên phải vô lăng. Máy bắt đầu
+khởi động lại thì thả.
+
+00:50.700 --> 00:57.933
+Chờ màn hình chính, rút USB theo
+hướng dẫn gói. Vào Giới thiệu
+trong Tafi Auto, kiểm tra tên xe.

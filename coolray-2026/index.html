@@ -6,7 +6,7 @@
   <meta name="description" content="Khám phá Tafi Auto trên màn hình Geely Coolray 2026. Xem giao diện sáng tối, hướng dẫn cài đặt và cách thêm ứng dụng qua USB hoặc mã QR.">
   <title>Tafi Auto cho Geely Coolray 2026 – Giao diện và hướng dẫn cài đặt</title>
   <link rel="icon" href="assets/tafi.png">
-  <link rel="stylesheet" href="style.css?v=apk25">
+  <link rel="stylesheet" href="style.css?v=usbvideo1">
   <link rel="stylesheet" href="screens.css">
   <script defer src="app.js"></script>
 </head>
@@ -58,11 +58,12 @@
           <p>Theo dõi mức xăng, xem chi phí nhiên liệu và tùy chỉnh phím vô lăng ngay trên màn hình xe.</p>
           <div class="actions">
             <a class="btn accent apk-download" href="https://github.com/tafiapp/tafiapp.github.io/releases/download/coolray-apk-v1.0.25/TafiAutoCoolray-1.0.25.apk" download><svg class="icon" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Tải APK 1.0.25 · Xe đã mở khóa</a>
-            <a class="btn accent usb-download" href="#nhan-goi"><svg class="icon" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Xem gói USB</a>
+            <a class="btn accent usb-download" href="https://github.com/tafiapp/tafiapp.github.io/releases/download/coolray-usb-v1.0.13/CAI-XE-COOLRAY-2026.zip" download><svg class="icon" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Tải gói USB</a>
             <a class="btn secondary" href="#cai-dat"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Hướng dẫn cài đặt</a>
             <button class="btn secondary" id="watch"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Xem giao diện</button>
             <button class="btn secondary" id="open-contact" aria-haspopup="dialog" aria-controls="contact"><svg class="icon" aria-hidden="true"><use href="#headset"/></svg>Hỗ trợ cài đặt</button>
           </div>
+          <a class="source video-link" href="#video"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Xem video cài đặt · 58 giây</a>
         </div>
       </div>
     </section>
@@ -135,6 +136,14 @@
         <div>
           <h2>Hướng dẫn cài đặt</h2>
           <p>Kiểm tra phiên bản màn hình Coolray 2026 và chọn gói cài đặt phù hợp.</p>
+          <figure id="video" class="install-video">
+            <figcaption id="video-title">Cài Tafi Auto qua USB <span>58 giây</span></figcaption>
+            <video controls playsinline preload="none" width="1080" height="1920" poster="assets/video/coolray-usb.jpg" aria-labelledby="video-title">
+              <source src="assets/video/coolray-usb.mp4" type="video/mp4">
+              <track kind="captions" src="assets/video/coolray-usb.vtt" srclang="vi" label="Tiếng Việt">
+              <a href="assets/video/coolray-usb.mp4">Mở video hướng dẫn cài đặt Coolray 2026</a>
+            </video>
+          </figure>
           <a class="source" href="#nhan-goi">Gói USB Coolray 2026 →</a>
           <a class="source" href="#kiem-tra">Cài qua USB và kiểm tra ADB →</a>
           <a class="source" href="#khoi-dong-lai">Khởi động lại màn hình →</a>
@@ -152,8 +161,8 @@
                 <a class="btn accent apk-download" href="https://github.com/tafiapp/tafiapp.github.io/releases/download/coolray-apk-v1.0.25/TafiAutoCoolray-1.0.25.apk" download><svg class="icon" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Tải APK</a>
               </div>
               <div class="usb-package">
-                <div><strong>Tafi Auto · Coolray 2026</strong><br>Gói USB sẽ được bổ sung sau.</div>
-                <a class="btn accent usb-download" href="#nhan-goi"><svg class="icon" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Xem gói USB</a>
+                <div><strong>Gói USB · Coolray 2026 · 106,01 MiB</strong><br>Đã có Tafi Auto 1.0.13 bên trong. Không cần tải thêm APK để cài bằng USB.</div>
+                <a class="btn accent usb-download" href="https://github.com/tafiapp/tafiapp.github.io/releases/download/coolray-usb-v1.0.13/CAI-XE-COOLRAY-2026.zip" download><svg class="icon" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Tải gói USB</a>
               </div>
               <p class="note">Chỉ dùng gói dành cho đúng phiên bản màn hình Coolray 2026. Không dùng gói của EX2 hoặc Coolray 2025.</p>
               <a class="continue" href="#nhan-goi">Bước tiếp theo <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a>
@@ -162,7 +171,15 @@
           <details id="nhan-goi">
             <summary><span>2</span>Gói USB cho Coolray 2026<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
             <div class="step-body">
-              <p><strong>Gói USB Coolray 2026 chưa có trên trang.</strong> Khi có bản tải xuống, hướng dẫn cài đặt tương ứng sẽ xuất hiện tại đây.</p>
+              <div class="usb-package">
+                <div><strong>CAI-XE-COOLRAY-2026.zip</strong><br>Tafi Auto 1.0.13 · 106,01 MiB</div>
+                <a class="btn accent usb-download" href="https://github.com/tafiapp/tafiapp.github.io/releases/download/coolray-usb-v1.0.13/CAI-XE-COOLRAY-2026.zip" download><svg class="icon" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Tải gói USB</a>
+              </div>
+              <ol>
+                <li>Sao lưu dữ liệu trên USB trước khi định dạng sang <strong>FAT32</strong>. Định dạng sẽ xóa dữ liệu trên USB.</li>
+                <li>Giải nén <strong>CAI-XE-COOLRAY-2026.zip</strong> một lần. Chép nguyên thư mục <strong>3C6525_SW0A5LV</strong> vào thư mục gốc của USB.</li>
+                <li>Kiểm tra đường dẫn <strong>3C6525_SW0A5LV/OS/update.zip</strong>. Giữ nguyên tệp update.zip, không giải nén tiếp.</li>
+              </ol>
               <p>Để kiểm tra xe có tương thích hay không, gửi cho THT đời xe, mã đầu xe và phiên bản phần mềm đã ghi ở bước 1.</p>
               <button class="btn accent" id="guide-contact" aria-controls="contact" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#headset"/></svg>Hỗ trợ cài đặt</button>
               <a class="continue" href="#kiem-tra">Xem hướng dẫn bằng ảnh <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a>
@@ -299,7 +316,7 @@
     <section id="hoi-dap" class="wrap section columns">
       <h2>Câu hỏi thường gặp</h2>
       <div class="answers">
-        <details><summary>Tôi có thể tải gói cài đặt ở đâu?<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p>Xe đã mở khóa và cho phép cài APK có thể tải Tafi Auto 1.0.25 tại <a href="#chuan-bi">bước 1</a>. Gói USB sẽ được bổ sung sau. Bạn có thể xem tình trạng phát hành và liên hệ hỗ trợ tại <a href="#nhan-goi">bước 2</a>.</p></details>
+        <details><summary>Tôi có thể tải gói cài đặt ở đâu?<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p>Xe đã mở khóa và cho phép cài APK có thể tải Tafi Auto 1.0.25 tại <a href="#chuan-bi">bước 1</a>. Nếu cài bằng USB, tải gói 1.0.13 và xem cách chuẩn bị USB tại <a href="#nhan-goi">bước 2</a>.</p></details>
         <details><summary>Có dùng chung gói EX2 hoặc Coolray 2025 được không?<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p>Không. Hãy đối chiếu mã đầu xe và phiên bản phần mềm với gói dành riêng cho Coolray 2026.</p></details>
         <details><summary>Tôi có thể cài Tafi Auto trên điện thoại không?<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p>Tafi Auto dành cho màn hình trung tâm của xe. Bạn có thể dùng điện thoại để xem hướng dẫn và gửi tệp qua mã QR khi xe đã có Tafi Auto.</p></details>
         <details><summary>Vì sao xe không nhận USB?<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p>Kiểm tra xem bạn đã cắm đúng cổng truyền dữ liệu chưa. Mở <strong>Ứng dụng → Duyệt tệp USB</strong> để kiểm tra xem xe có đọc được tệp hay không.</p></details>

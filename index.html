@@ -1,8 +1,93 @@
 <!doctype html>
-<html lang="vi"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="0; url=ex2/index.html">
-<title>Tafi Auto cho Geely EX2</title>
-<link rel="canonical" href="https://tafiapp.github.io/ex2/">
-</head><body><a href="ex2/index.html">Mở Tafi Auto cho Geely EX2</a></body></html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tafi Auto cho Geely EX2 và Coolray 2026</title>
+  <meta name="description" content="Chọn Geely EX2 hoặc Coolray 2026 để xem giao diện Tafi Auto, tải bản cài đặt, xem video hướng dẫn và tham gia nhóm Zalo, Telegram.">
+  <link rel="canonical" href="https://tafiapp.github.io/">
+  <link rel="icon" href="ex2/assets/tafi.png">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 18 6M6 6h12v12"/></symbol>
+  </svg>
+  <header>
+    <nav class="wrap" aria-label="Điều hướng chính">
+      <a class="brand" href="./"><img src="ex2/assets/tafi.png" width="42" height="42" alt="">Tafi Auto</a>
+      <a href="#cong-dong">Cộng đồng</a>
+      <a class="support" href="https://zalo.me/0784353456" target="_blank" rel="noopener noreferrer">Hỗ trợ Zalo <svg aria-hidden="true"><use href="#out"/></svg></a>
+      <button id="theme" aria-label="Đổi giao diện sáng tối" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg>
+      </button>
+    </nav>
+  </header>
+  <script>
+    const button = document.getElementById('theme');
+    function setTheme(dark) {
+      document.documentElement.classList.toggle('dark', dark);
+      button.setAttribute('aria-label', dark ? 'Bật giao diện sáng' : 'Bật giao diện tối');
+    }
+    let dark = matchMedia('(prefers-color-scheme: dark)').matches;
+    try { dark = JSON.parse(localStorage.getItem('tafi-home-dark')) ?? dark; } catch {}
+    setTheme(dark);
+    button.hidden = false;
+    button.onclick = () => {
+      dark = !dark;
+      setTheme(dark);
+      try { localStorage.setItem('tafi-home-dark', JSON.stringify(dark)); } catch {}
+    };
+  </script>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Tafi Auto cho <span>Geely</span></h1>
+      <p>Theo dõi thông tin xe và tùy chỉnh phím vô lăng ngay trên màn hình trung tâm. Chọn dòng xe để xem giao diện và tải bản cài đặt phù hợp.</p>
+    </div>
+    <section class="models" aria-label="Chọn dòng xe">
+      <article>
+        <a class="car" href="ex2/">
+          <img src="ex2/assets/hero_overview.webp" alt="">
+          <div>
+            <small>GEELY</small>
+            <h2>EX2</h2>
+            <p>Theo dõi pin và lịch bảo dưỡng</p>
+            <span class="open">Xem EX2 <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </div>
+        </a>
+        <a class="video" href="ex2/#video" aria-label="Xem video cài đặt EX2"><svg aria-hidden="true"><use href="#play"/></svg>Video cài đặt <span>1 phút</span></a>
+      </article>
+      <article>
+        <a class="car" href="coolray-2026/">
+          <img src="coolray-2026/assets/hero_overview.webp" alt="">
+          <div>
+            <small>GEELY</small>
+            <h2>Coolray 2026</h2>
+            <p>Theo dõi mức xăng và chi phí nhiên liệu</p>
+            <span class="open">Xem Coolray <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </div>
+        </a>
+        <a class="video" href="coolray-2026/#video" aria-label="Xem video cài đặt Coolray 2026"><svg aria-hidden="true"><use href="#play"/></svg>Video cài đặt <span>58 giây</span></a>
+      </article>
+    </section>
+    <section id="cong-dong">
+      <div>
+        <h2>Cộng đồng Tafi Auto</h2>
+        <p>Trao đổi kinh nghiệm cài đặt và sử dụng Tafi Auto cùng các chủ xe Geely.</p>
+        <p>Chạm vào mã QR hoặc quét mã để vào nhóm.</p>
+      </div>
+      <a href="https://zalo.me/g/qqm5vfvoruvjobweufml" target="_blank" rel="noopener noreferrer" aria-label="Vào nhóm Zalo">
+        <img src="ex2/assets/group-zalo.png?v=2" width="702" height="702" alt="Mã QR nhóm Zalo">
+        <span>Zalo <svg aria-hidden="true"><use href="#out"/></svg></span>
+      </a>
+      <a href="https://t.me/tafiappsupport" target="_blank" rel="noopener noreferrer" aria-label="Vào nhóm Telegram">
+        <img src="ex2/assets/group-telegram.png" width="610" height="610" alt="Mã QR nhóm Telegram">
+        <span>Telegram <svg aria-hidden="true"><use href="#out"/></svg></span>
+      </a>
+    </section>
+  </main>
+  <footer class="wrap"><span>Tafi Auto · Ứng dụng độc lập dành cho xe Geely</span><a href="https://zalo.me/0784353456" target="_blank" rel="noopener noreferrer">Liên hệ hỗ trợ qua Zalo <svg aria-hidden="true"><use href="#out"/></svg></a></footer>
+</body>
+</html>

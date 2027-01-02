@@ -29,3 +29,24 @@ day.oninput = hour.oninput = () => { automatic = false; refresh(); };
 document.getElementById('sync').onclick = () => { automatic = true; refresh(); };
 refresh();
 setInterval(refresh, 10000);
+
+const photo = document.getElementById('photo');
+const pan = photo.querySelector('.pan');
+if (photo.showModal) {
+  for (const link of document.querySelectorAll('.shot')) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      const frame = link.querySelector('.frame').cloneNode(true);
+      frame.querySelector('img').loading = 'eager';
+      pan.replaceChildren(frame);
+      document.getElementById('photo-title').textContent = link.querySelector('span').textContent;
+      photo.showModal();
+      const mark = frame.querySelector('rect').getBoundingClientRect();
+      pan.scrollLeft = mark.left + mark.width / 2 - pan.getBoundingClientRect().left - pan.clientWidth / 2;
+    });
+  }
+  photo.addEventListener('click', event => {
+    if (event.target === photo) photo.close();
+  });
+}

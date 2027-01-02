@@ -32,3 +32,27 @@ strong {color:var(--ink)}
   h3 {font-size:17px}
   .back {margin:4px 0}
 }
+
+#chuan-bi ol, #chuan-bi li {min-width:0}
+#chuan-bi li {scroll-margin-top:16px}
+.contents h2 {margin-top:8px}
+.notice,.clock {background:var(--soft);border-radius:16px;padding:16px}
+.notice {border-left:4px solid var(--blue)}
+.shot {display:block;margin:18px 0;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+.shot img {width:100%;height:auto;display:block}
+.shot span {display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;padding:11px 14px;color:var(--blue);font-size:14px}
+.shot svg {flex:none}
+.shot:hover {border-color:var(--blue)}
+.clock time {display:block;color:var(--blue);font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}
+.fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.fields label {font-weight:600;font-size:14px;min-width:0}
+.fields input,#sync {width:100%;min-width:0;height:46px;color:var(--ink);background:var(--panel);border-radius:10px;border:1px solid var(--line);font:inherit;font-size:16px;padding:8px}
+.fields input {display:block;margin-top:4px;appearance:none}
+#sync {font-size:14px;font-weight:600;color:var(--blue)}
+#difference {font-size:14px}
+@media(min-width:761px){.contents {position:sticky;top:24px;align-self:start}}
+@media(max-width:460px){
+  .fields {grid-template-columns:1fr}
+  .clock,.shot {margin-left:-45px}
+  .clock {margin-top:16px}
+}

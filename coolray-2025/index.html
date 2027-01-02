@@ -8,7 +8,8 @@
   <link rel="canonical" href="https://tafiapp.github.io/coolray-2025/">
   <link rel="icon" href="../ex2/assets/tafi.png">
   <link rel="stylesheet" href="../home.css?v=25">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=guide1">
+  <script defer src="guide.js"></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -49,21 +50,73 @@
         <small>GEELY</small>
         <h1>Coolray <span>2025</span></h1>
         <p>Đời 2025 có cách cài riêng. Kiểm tra mã màn hình và phiên bản phần mềm để nhận hướng dẫn phù hợp với xe của bạn.</p>
-        <a class="open" href="#chuan-bi">Chuẩn bị cài đặt <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="open" href="#chuan-bi">Xem hướng dẫn <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <img src="coolray.webp" alt="Geely Coolray 2025 màu trắng">
     </section>
     <section id="chuan-bi">
-      <div>
-        <h2>Trước khi cài đặt</h2>
-        <p>Không dùng gói cài hoặc mã của EX2 và Coolray 2026 cho xe đời 2025.</p>
-        <a class="other" href="../coolray-2026/">Xe của bạn là Coolray 2026? <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <div class="contents">
+        <small>COOLRAY 2025</small>
+        <h2>Hướng dẫn cài đặt</h2>
+        <p>Đỗ xe an toàn trước khi thao tác. Chỉ dùng bộ cài đã xác nhận cho đúng màn hình xe.</p>
+        <a class="other" href="#ma-menu">Mã menu ẩn →</a>
+        <a class="other" href="#doi-chieu">Đối chiếu màn hình →</a>
+        <a class="other" href="#ho-tro">Hỗ trợ cài đặt →</a>
+        <a class="other" href="../coolray-2026/">Bạn dùng Coolray 2026? <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <ol>
-        <li><h3>Kiểm tra mã màn hình</h3><p>Khi xe đã đỗ, mở phần thông tin hệ thống trên màn hình trung tâm. Đối chiếu mã đầu xe với <strong>IHU730P</strong>. Nếu không thấy mã hoặc mã khác, hãy hỏi hỗ trợ trước khi cài.</p></li>
-        <li><h3>Ghi lại phiên bản phần mềm</h3><p>Chụp phần hiển thị phiên bản phần mềm. Che số khung, số điện thoại và thông tin cá nhân nếu có.</p></li>
-        <li><h3>Nhận hướng dẫn qua Zalo</h3><p>Gửi ảnh kèm tên xe “Coolray 2025” cho THT để kiểm tra phiên bản và nhận các bước cài dành cho xe của bạn.</p>
+        <li><h3>Kiểm tra phiên bản xe</h3>
+          <p>Trong phần thông tin hệ thống, tìm mã đầu màn hình <strong>IHU730P</strong> và ghi lại phiên bản phần mềm. Nếu mã khác hoặc không hiển thị, hãy hỏi kỹ thuật viên trước khi tiếp tục.</p>
+          <p class="notice">Coolray 2025 có cách cài riêng. Không dùng bộ cài của EX2 hoặc Coolray 2026.</p>
+        </li>
+        <li><h3>Chuẩn bị USB</h3>
+          <p>Sao lưu dữ liệu cần giữ trước khi định dạng USB. Nếu bộ cài yêu cầu FAT32, chọn <strong>FAT32</strong> trong Format trên Windows hoặc <strong>MS-DOS (FAT)</strong> trong Disk Utility trên Mac. Định dạng sẽ xóa dữ liệu trên USB.</p>
+        </li>
+        <li id="ma-menu"><h3>Mã menu ẩn</h3>
+          <p>Đối chiếu ngày và giờ trên xe với thiết bị của bạn. Trong ảnh, đồng hồ xe ở góc trên bên phải. Nếu cần mã truy cập, hãy liên hệ kỹ thuật viên phụ trách xe.</p>
+          <a class="shot" href="guide/phone.png" target="_blank" rel="noopener">
+            <img src="guide/phone.png" width="1920" height="720" alt="Màn hình Phone của Coolray 2025 với đồng hồ ở góc phải">
+            <span>Điện thoại trên xe <svg aria-hidden="true"><use href="#out"/></svg></span>
+          </a>
+          <div class="clock">
+            <strong>Giờ thiết bị</strong>
+            <time id="now"></time>
+            <div class="fields">
+              <label>Ngày trên xe<input id="car-date" type="date"></label>
+              <label>Giờ trên xe<input id="car-time" type="time"></label>
+            </div>
+            <button id="sync" type="button">Dùng giờ hiện tại</button>
+            <p id="difference" role="status"></p>
+            <a class="other" href="https://zalo.me/0784353456" target="_blank" rel="noopener noreferrer">Hỏi hỗ trợ về mã menu <svg aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </li>
+        <li id="doi-chieu"><h3>Đối chiếu màn hình với kỹ thuật viên</h3>
+          <p>Chạm vào ảnh để phóng to. Nếu màn hình khác ảnh mẫu, hãy dừng và gửi ảnh cho người hỗ trợ. Không tự thay đổi cài đặt kỹ thuật hoặc chạy lệnh lạ.</p>
+          <a class="shot" href="guide/info.png" target="_blank" rel="noopener">
+            <img loading="lazy" width="1920" height="720" src="guide/info.png" alt="Thông tin hệ thống và phiên bản SW trên giả lập Coolray 2025">
+            <span>Thông tin hệ thống và phiên bản SW <svg aria-hidden="true"><use href="#out"/></svg></span>
+          </a>
+          <a class="shot" href="guide/log.png" target="_blank" rel="noopener">
+            <img loading="lazy" width="1920" height="720" src="guide/log.png" alt="Hộp thoại mức nhật ký trên giả lập Coolray 2025">
+            <span>Hộp thoại mức nhật ký <svg aria-hidden="true"><use href="#out"/></svg></span>
+          </a>
+          <a class="shot" href="guide/tbox.png" target="_blank" rel="noopener">
+            <img loading="lazy" width="1920" height="720" src="guide/tbox.png" alt="Màn hình TBOX-TOOL trên giả lập Coolray 2025">
+            <span>Màn hình TBOX-TOOL <svg aria-hidden="true"><use href="#out"/></svg></span>
+          </a>
+          <a class="shot" href="guide/tools.png" target="_blank" rel="noopener">
+            <img loading="lazy" width="1920" height="720" src="guide/tools.png" alt="Bảng công cụ mở rộng trên giả lập Coolray 2025">
+            <span>Bảng công cụ mở rộng <svg aria-hidden="true"><use href="#out"/></svg></span>
+          </a>
+          <a class="shot" href="guide/console.png" target="_blank" rel="noopener">
+            <img loading="lazy" width="1920" height="720" src="guide/console.png" alt="Cửa sổ kỹ thuật · Đã ẩn nội dung lệnh trên giả lập Coolray 2025">
+            <span>Cửa sổ kỹ thuật · Đã ẩn nội dung lệnh <svg aria-hidden="true"><use href="#out"/></svg></span>
+          </a>
+        </li>
+        <li id="ho-tro"><h3>Nhận hỗ trợ và kiểm tra sau khi cài</h3>
+          <p>Gửi tên xe <strong>Coolray 2025</strong>, phiên bản phần mềm và ảnh màn hình cho THT để nhận hướng dẫn riêng. Che số khung và thông tin cá nhân trước khi gửi.</p>
           <a class="open" href="https://zalo.me/0784353456" target="_blank" rel="noopener noreferrer">Nhắn tin qua Zalo <svg aria-hidden="true"><use href="#out"/></svg></a>
+          <p>Sau khi kỹ thuật viên xác nhận cài xong, mở ứng dụng và đối chiếu phiên bản với bản được cấp. Nếu có thông báo lỗi, chụp lại để gửi hỗ trợ.</p>
         </li>
       </ol>
     </section>

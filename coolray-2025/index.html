@@ -8,8 +8,8 @@
   <link rel="canonical" href="https://tafiapp.github.io/coolray-2025/">
   <link rel="icon" href="../ex2/assets/tafi.png">
   <link rel="stylesheet" href="../home.css?v=25">
-  <link rel="stylesheet" href="style.css?v=six3">
-  <script defer src="guide.js?v=six3"></script>
+  <link rel="stylesheet" href="style.css?v=zoom4">
+  <script defer src="guide.js?v=zoom4"></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -127,14 +127,16 @@
           <h3>Nhận diện bảng công cụ mở rộng</h3>
           <p>Nếu thấy bốn ô màu xanh lá như vùng khoanh đỏ, hãy báo cho kỹ thuật viên biết màn hình đang ở chế độ mở rộng. Giữ nguyên các thiết lập.</p>
           <a class="shot" href="guide/tools.png" target="_blank" rel="noopener" aria-label="Mở ảnh lớn · Bảng công cụ mở rộng">
+            <div class="swipe">
             <div class="frame">
               <img loading="lazy" src="guide/tools.png" width="1920" height="720" alt="Bảng công cụ mở rộng trên Coolray 2025">
               <svg class="mark" viewBox="0 0 1920 720" aria-hidden="true">
                 <rect x="449" y="122" width="194" height="193" rx="12" stroke="#ff303b" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
               </svg>
             </div>
+            </div>
             <svg class="detail" style="max-width:138px" viewBox="449 122 194 193" aria-hidden="true"><image href="guide/tools.png" width="1920" height="720"/></svg>
-            <span>Bảng công cụ mở rộng<svg aria-hidden="true"><use href="#out"/></svg></span>
+            <span>Chạm để phóng to ảnh<svg aria-hidden="true"><use href="#out"/></svg></span>
           </a>
         </li>
         <li id="phan-hoi">
@@ -161,7 +163,12 @@
     </section>
     <dialog id="photo" aria-labelledby="photo-title">
       <form method="dialog"><strong id="photo-title"></strong><button aria-label="Đóng ảnh" autofocus>×</button></form>
-      <div class="pan"></div>
+      <div class="pan" tabindex="0" aria-label="Ảnh phóng to, kéo để xem"></div>
+      <div class="zoom-bar">
+        <button type="button" data-size="fit">Toàn ảnh</button>
+        <button type="button" data-size="read">Phóng to</button>
+        <button type="button" data-size="full">Ảnh gốc</button>
+      </div>
     </dialog>
     <section id="cong-dong">
       <div>

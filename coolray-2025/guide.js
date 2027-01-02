@@ -32,7 +32,20 @@ setInterval(refresh, 10000);
 
 const photo = document.getElementById('photo');
 const pan = photo.querySelector('.pan');
+function resizePhoto(size) {
+  pan.dataset.size = size;
+  for (const control of photo.querySelectorAll('button[data-size]')) {
+    control.setAttribute('aria-pressed', String(control.dataset.size === size));
+  }
+  const mark = pan.querySelector('rect').getBoundingClientRect();
+  const view = pan.getBoundingClientRect();
+  pan.scrollLeft += mark.left + mark.width / 2 - view.left - pan.clientWidth / 2;
+  pan.scrollTop += mark.top + mark.height / 2 - view.top - pan.clientHeight / 2;
+}
 if (photo.showModal) {
+  for (const control of photo.querySelectorAll('button[data-size]')) {
+    control.onclick = () => resizePhoto(control.dataset.size);
+  }
   for (const link of document.querySelectorAll('.shot')) {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
@@ -42,8 +55,7 @@ if (photo.showModal) {
       pan.replaceChildren(frame);
       document.getElementById('photo-title').textContent = link.querySelector('span').textContent;
       photo.showModal();
-      const mark = frame.querySelector('rect').getBoundingClientRect();
-      pan.scrollLeft = mark.left + mark.width / 2 - pan.getBoundingClientRect().left - pan.clientWidth / 2;
+      resizePhoto('read');
     });
   }
   photo.addEventListener('click', event => {

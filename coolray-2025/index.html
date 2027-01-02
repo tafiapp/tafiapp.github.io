@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geely Coolray 2025 · Hỗ trợ cài đặt | Tafi</title>
+  <meta name="description" content="Kiểm tra mã đầu màn hình IHU730P và nhận hướng dẫn cài đặt riêng cho Geely Coolray 2025 qua Zalo.">
+  <link rel="canonical" href="https://tafiapp.github.io/coolray-2025/">
+  <link rel="icon" href="../ex2/assets/tafi.png">
+  <link rel="stylesheet" href="../home.css?v=25">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 18 6M6 6h12v12"/></symbol>
+  </svg>
+  <header>
+    <nav class="wrap" aria-label="Điều hướng chính">
+      <a class="brand" href="../" aria-label="Trang chủ Tafi Auto"><img src="../ex2/assets/tafi.png" width="42" height="42" alt="">Tafi Auto</a>
+      <a href="#cong-dong">Cộng đồng</a>
+      <a class="support" href="https://zalo.me/0784353456" target="_blank" rel="noopener noreferrer">Hỗ trợ Zalo <svg aria-hidden="true"><use href="#out"/></svg></a>
+      <button id="theme" aria-label="Đổi giao diện sáng tối" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg>
+      </button>
+    </nav>
+  </header>
+  <script>
+    const button = document.getElementById('theme');
+    function setTheme(dark) {
+      document.documentElement.classList.toggle('dark', dark);
+      button.setAttribute('aria-label', dark ? 'Bật giao diện sáng' : 'Bật giao diện tối');
+    }
+    let dark = matchMedia('(prefers-color-scheme: dark)').matches;
+    try { dark = JSON.parse(localStorage.getItem('tafi-home-dark')) ?? dark; } catch {}
+    setTheme(dark);
+    button.hidden = false;
+    button.onclick = () => {
+      dark = !dark;
+      setTheme(dark);
+      try { localStorage.setItem('tafi-home-dark', JSON.stringify(dark)); } catch {}
+    };
+  </script>
+  <main class="wrap">
+    <a class="back" href="../"><svg aria-hidden="true"><use href="#arrow"/></svg>Chọn xe khác</a>
+    <section class="hero">
+      <div>
+        <small>GEELY</small>
+        <h1>Coolray <span>2025</span></h1>
+        <p>Đời 2025 có cách cài riêng. Kiểm tra mã màn hình và phiên bản phần mềm để nhận hướng dẫn phù hợp với xe của bạn.</p>
+        <a class="open" href="#chuan-bi">Chuẩn bị cài đặt <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <img src="coolray.webp" alt="Geely Coolray 2025 màu trắng">
+    </section>
+    <section id="chuan-bi">
+      <div>
+        <h2>Trước khi cài đặt</h2>
+        <p>Không dùng gói cài hoặc mã của EX2 và Coolray 2026 cho xe đời 2025.</p>
+        <a class="other" href="../coolray-2026/">Xe của bạn là Coolray 2026? <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <ol>
+        <li><h3>Kiểm tra mã màn hình</h3><p>Khi xe đã đỗ, mở phần thông tin hệ thống trên màn hình trung tâm. Đối chiếu mã đầu xe với <strong>IHU730P</strong>. Nếu không thấy mã hoặc mã khác, hãy hỏi hỗ trợ trước khi cài.</p></li>
+        <li><h3>Ghi lại phiên bản phần mềm</h3><p>Chụp phần hiển thị phiên bản phần mềm. Che số khung, số điện thoại và thông tin cá nhân nếu có.</p></li>
+        <li><h3>Nhận hướng dẫn qua Zalo</h3><p>Gửi ảnh kèm tên xe “Coolray 2025” cho THT để kiểm tra phiên bản và nhận các bước cài dành cho xe của bạn.</p>
+          <a class="open" href="https://zalo.me/0784353456" target="_blank" rel="noopener noreferrer">Nhắn tin qua Zalo <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </li>
+      </ol>
+    </section>
+    <section id="cong-dong">
+      <div>
+        <h2>Cộng đồng Tafi Auto</h2>
+        <p>Khi đặt câu hỏi trong nhóm, hãy ghi rõ Coolray 2025 và phiên bản phần mềm trên xe.</p>
+        <p>Chạm vào mã QR hoặc quét mã để vào nhóm.</p>
+      </div>
+      <a href="https://zalo.me/g/qqm5vfvoruvjobweufml" target="_blank" rel="noopener noreferrer" aria-label="Vào nhóm Zalo">
+        <img src="../ex2/assets/group-zalo.png?v=2" width="702" height="702" alt="Mã QR nhóm Zalo">
+        <span>Zalo <svg aria-hidden="true"><use href="#out"/></svg></span>
+      </a>
+      <a href="https://t.me/tafiappsupport" target="_blank" rel="noopener noreferrer" aria-label="Vào nhóm Telegram">
+        <img src="../ex2/assets/group-telegram.png" width="610" height="610" alt="Mã QR nhóm Telegram">
+        <span>Telegram <svg aria-hidden="true"><use href="#out"/></svg></span>
+      </a>
+    </section>
+  </main>
+  <footer class="wrap"><span>Tafi Auto · Ứng dụng độc lập dành cho xe Geely</span><a href="https://zalo.me/0784353456" target="_blank" rel="noopener noreferrer">Liên hệ hỗ trợ qua Zalo <svg aria-hidden="true"><use href="#out"/></svg></a></footer>
+</body>
+</html>

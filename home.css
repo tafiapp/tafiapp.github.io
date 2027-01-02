@@ -85,3 +85,16 @@ nav a:hover,.video:hover {color:var(--blue)}
   #cong-dong {grid-template-columns:1fr;justify-items:center}
   #cong-dong a {width:200px}
 }
+
+.model25 {background:linear-gradient(140deg,#e1ecf8,#c0d4e9)}
+.model25 img {width:85%;right:-25%;top:51%;filter:drop-shadow(0 8px 8px #14375c24)}
+@media(min-width:1020px){
+  .models {grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .models article {display:flex;flex-direction:column}
+  .car {flex:1}
+  .car h2 {font-size:7cqw}
+  .video {font-size:14px}
+}
+@media(min-width:761px) and (max-width:1019px){
+  .models article:last-child {grid-column:1/-1;width:49%;justify-self:center}
+}
